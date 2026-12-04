@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Criação de Sites em Petrolina-PE | Pronto em 3 dias</title>
-<meta name="description" content="Landing pages para clínicas, consultórios, escritórios, estúdios e cursos. De Petrolina-PE para todo o Brasil, no ar em 3 dias úteis, com preços na página.">
+<meta name="description" content="Landing pages para clínicas, consultórios, escritórios, estúdios e cursos. De Petrolina-PE para todo o Brasil, no ar em 3 dias úteis, com orçamento sob medida.">
 <meta name="theme-color" content="#1E3A8A">
 <link rel="canonical" href="https://danielcruzsites.com.br/">
 <link rel="icon" type="image/svg+xml" href="assets/logo/dc-favicon.svg">
@@ -207,13 +207,23 @@ p{margin:0}
   position:relative; z-index:1;
   display:grid; grid-template-columns:1.06fr .94fr; gap:clamp(32px,5vw,64px); align-items:center;
 }
-.hero h1{margin-bottom:22px}
+.hero h1,.hero__rotator{margin-bottom:22px}
 .hero h1 em{font-style:normal; color:var(--navy); position:relative; white-space:nowrap}
 .hero h1 em::after{
   content:""; position:absolute; left:0; right:0; bottom:.06em; height:.34em;
   background:rgba(37,211,102,.28); border-radius:3px; z-index:-1;
 }
 .hero__sub{color:var(--ink-soft); font-size:1.11rem; max-width:52ch}
+/* linha "Landing pages para [palavra]": a palavra gira; a mais longa (Consultórios) reserva o espaço */
+.hero__rotator{font-family:var(--ff-display); font-weight:700; color:var(--ink)}
+.rotator{display:inline-grid; vertical-align:bottom; white-space:nowrap}
+.rotator > *{grid-area:1 / 1}
+.rotator__sizer{visibility:hidden}
+.rotator__word{color:var(--navy)}
+.rotator__word.is-out{animation:rotatorOut .3s ease forwards}
+.rotator__word.is-in{animation:rotatorIn .3s ease}
+@keyframes rotatorOut{to{opacity:0; transform:translateY(-.35em)}}
+@keyframes rotatorIn{from{opacity:0; transform:translateY(.35em)}to{opacity:1; transform:none}}
 .hero__actions{display:flex; flex-wrap:wrap; gap:14px; margin:34px 0 26px}
 .hero__trust{display:flex; flex-wrap:wrap; gap:10px 22px; padding-top:22px; border-top:1px solid var(--line)}
 .hero__trust li{list-style:none; display:flex; align-items:center; gap:9px; font-size:.9rem; font-weight:500; color:var(--ink-soft)}
@@ -511,7 +521,12 @@ p{margin:0}
 /* ============================================================
    DIFERENCIAIS
    ============================================================ */
-.feature-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+/* bento: no computador [1 1 2] / [3 4 2]; o 1º ocupa 2 colunas e o 2º desce 2 linhas */
+.feature-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.feature-grid .feature--wide{grid-column:span 2; background:var(--navy-tint)}
+.feature--wide .feature__icon{background:var(--white)}
+.feature--tall{grid-row:span 2; display:flex; flex-direction:column}
+.feature--tall h3{margin-top:auto}
 .feature{
   background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
   padding:30px 26px 32px; box-shadow:var(--shadow-sm);
@@ -560,6 +575,10 @@ p{margin:0}
   padding-top:40px;
 }
 .plan--featured:hover{transform:translateY(-9px)}
+/* no computador, o recomendado fica um pouco maior que os vizinhos (scale não briga com o transform do reveal/hover) */
+@media (min-width:1025px){
+  .plan--featured{scale:1.04; z-index:1}
+}
 .plan__ribbon{
   position:absolute; top:-15px; left:50%; transform:translateX(-50%);
   background:var(--accent-deep); color:#fff; font-family:var(--ff-display); font-weight:700;
@@ -572,6 +591,11 @@ p{margin:0}
   letter-spacing:.12em; text-transform:uppercase; color:var(--navy); margin-bottom:10px;
 }
 .plan__for{font-size:.93rem; color:var(--ink-soft); line-height:1.55; min-height:66px}
+/* valor: "A partir de" menor, ao lado; "Sob orçamento" com o mesmo peso dos valores */
+.plan__price{margin-top:22px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.plan__price small{font-size:.88rem; font-weight:500; color:var(--ink-soft)}
+.plan__price b{font-family:var(--ff-display); font-weight:800; font-size:clamp(1.35rem,2.6vw,1.85rem); letter-spacing:-.03em; line-height:1.2; color:var(--ink)}
+.plan__custom{margin-top:8px; font-size:.85rem; color:var(--ink-soft); line-height:1.55}
 .plan__list{margin:28px 0 24px; padding:0; display:grid; gap:11px}
 .plan__list li{list-style:none; display:flex; gap:11px; font-size:.94rem; line-height:1.5; align-items:flex-start}
 .plan__list svg{width:18px; height:18px; flex:0 0 auto; color:var(--wa-dark); margin-top:3px}
@@ -597,6 +621,11 @@ p{margin:0}
 }
 .worth p{font-size:1.03rem; color:var(--ink-soft); line-height:1.65; margin:0 auto; max-width:46ch}
 .worth strong{color:var(--ink); font-weight:700}
+.worth__list{list-style:none; margin:22px 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.worth__list li{background:var(--navy-tint); border-radius:var(--r-md); padding:16px 12px}
+.worth__list span{display:block; font-size:.85rem; font-weight:500; color:var(--ink-soft); line-height:1.4}
+.worth__list b{display:block; font-family:var(--ff-display); font-weight:800; font-size:1.35rem; color:var(--navy); line-height:1.2}
+.worth .worth__note{margin-top:16px; font-size:.85rem; line-height:1.55}
 
 /* botao de acao secundario, em verde (nao parece desabilitado) */
 .btn--wa-line{background:#fff; color:var(--wa-dark); border-color:#9EE7BC}
@@ -656,6 +685,8 @@ p{margin:0}
   display:block; margin-top:8px; font-size:.85rem; font-weight:500;
   color:var(--ink-soft); line-height:1.4;
 }
+/* contagem: algarismos de largura igual; o JS reserva a largura dos dígitos do valor final */
+.stats-strip__item .count{display:inline-block; margin:0; font:inherit; color:inherit; line-height:inherit; font-variant-numeric:tabular-nums; text-align:right}
 
 /* seção de segurança em fundo marinho cheio, mesmo tratamento do rodapé */
 .section--navy{background:var(--navy); color:#fff; position:relative; overflow:hidden}
@@ -883,6 +914,8 @@ p{margin:0}
   .proj-card{flex-basis:min(70%, 520px)}
   .stats-strip{grid-template-columns:repeat(2,1fr); row-gap:28px}
   .feature-grid,.steps{grid-template-columns:1fr 1fr}
+  .feature-grid .feature--wide,.feature-grid > .feature:last-child{grid-column:1 / -1}
+  .feature--tall{grid-row:auto}
   .step::after{display:none}
   .plans{grid-template-columns:1fr; max-width:520px; margin:0 auto}
   .plan--featured{order:-1}
@@ -912,6 +945,7 @@ p{margin:0}
   .stats-strip{grid-template-columns:1fr; row-gap:22px}
   .browser__live span{display:none}
   .feature-grid,.steps{grid-template-columns:1fr}
+  .worth__list{grid-template-columns:1fr}
   .quote{padding:28px 24px}
   .plan{padding:28px 22px 30px}
   .btn{width:100%}
@@ -992,6 +1026,7 @@ p{margin:0}
         <li>Estúdios</li><li>Cursos</li>
       </ul>
       <h1>Seu Instagram apresenta você. Uma landing page <em>trabalha por você</em>.</h1>
+      <p class="hero__rotator">Landing pages para <span class="rotator"><span class="rotator__sizer" aria-hidden="true">Consultórios</span><span class="rotator__word" id="heroRotator" aria-live="polite">Advocacia</span></span></p>
       <p class="hero__sub">Uma página que explica o seu atendimento, responde as dúvidas de sempre e entrega o cliente no seu WhatsApp já sabendo o seu preço. No ar em 3 dias úteis.</p>
 
       <div class="hero__actions">
@@ -1349,13 +1384,13 @@ p{margin:0}
     </div>
 
     <div class="feature-grid">
-      <article class="feature reveal">
+      <article class="feature feature--wide reveal">
         <span class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z"/></svg></span>
         <h3>Entrega expressa</h3>
         <p>Seu site pronto a partir de 3 dias úteis. Prazo combinado no início e cumprido, sem enrolação.</p>
       </article>
 
-      <article class="feature reveal" data-d="1">
+      <article class="feature feature--tall reveal" data-d="1">
         <span class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg></span>
         <h3>100% responsivo</h3>
         <p>Perfeito no celular, onde estão 9 de cada 10 clientes que vão te procurar.</p>
@@ -1464,10 +1499,10 @@ p{margin:0}
     </div>
 
     <div class="stats-strip reveal">
-      <div class="stats-strip__item"><b>3 dias</b><span>prazo mínimo de entrega</span></div>
-      <div class="stats-strip__item"><b>50%</b><span>só na aprovação do site</span></div>
-      <div class="stats-strip__item"><b>2 horas</b><span>tempo médio de resposta</span></div>
-      <div class="stats-strip__item"><b>40 minutos</b><span>do seu tempo, no projeto todo</span></div>
+      <div class="stats-strip__item"><b><span class="count" data-count="3">3</span> dias</b><span>prazo mínimo de entrega</span></div>
+      <div class="stats-strip__item"><b><span class="count" data-count="50">50</span>%</b><span>só na aprovação do site</span></div>
+      <div class="stats-strip__item"><b><span class="count" data-count="2">2</span> horas</b><span>tempo médio de resposta</span></div>
+      <div class="stats-strip__item"><b><span class="count" data-count="40">40</span> minutos</b><span>do seu tempo, no projeto todo</span></div>
     </div>
   </div>
 </section>
@@ -1488,6 +1523,7 @@ p{margin:0}
       <article class="plan reveal">
         <span class="plan__name">Presença</span>
         <p class="plan__for">Para existir profissionalmente na internet e ter um link para mandar quando alguém pedir.</p>
+        <p class="plan__price"><small>A partir de</small> <b>R$ 497</b></p>
 
         <ul class="plan__list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> <span>Página única com as informações essenciais do seu negócio</span></li>
@@ -1511,6 +1547,7 @@ p{margin:0}
         <span class="plan__ribbon">Minha recomendação</span>
         <span class="plan__name">Conversão</span>
         <p class="plan__for">Para transformar quem visita em quem manda mensagem no WhatsApp. É o menor pacote que já entrega a página com a estrutura de conversão completa.</p>
+        <p class="plan__price"><small>A partir de</small> <b>R$ 997</b></p>
 
         <ul class="plan__list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> <span>Tudo do pacote Presença</span></li>
@@ -1536,6 +1573,8 @@ p{margin:0}
       <article class="plan reveal" data-d="2">
         <span class="plan__name">Autoridade</span>
         <p class="plan__for">Para sustentar investimento em anúncio, medir resultado e justificar preço alto.</p>
+        <p class="plan__price"><b>Sob orçamento</b></p>
+        <p class="plan__custom">Investimento personalizado de acordo com as necessidades do seu projeto.</p>
 
         <ul class="plan__list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> <span>Tudo do pacote Conversão</span></li>
@@ -1555,11 +1594,18 @@ p{margin:0}
       </article>
     </div>
 
-    <p class="plans__note reveal">Os projetos começam em <strong>R$ 497</strong> e o valor final depende do tamanho da página. Me chame no WhatsApp que eu indico o pacote certo e passo o valor do seu caso.</p>
+    <p class="plans__note reveal">Os valores apresentados são referências iniciais. O investimento final é definido conforme as necessidades e a complexidade de cada projeto.</p>
 
     <div class="worth reveal">
-      <h3>Um cliente seu vale mais de R$ 497?</h3>
-      <p>Uma consulta, um caso, um tratamento, uma matrícula. Se qualquer um desses passa disso, o pacote Presença <strong>já se pagou no primeiro cliente</strong> que chegar pela página.</p>
+      <h3>Quanto vale um cliente novo para você?</h3>
+      <p>Uma consulta, um caso, um tratamento, uma matrícula. Se cada cliente novo representa <strong>R$ 500</strong> em faturamento para o seu negócio:</p>
+      <ul class="worth__list">
+        <li><span>1 novo cliente <b>R$ 500</b></span></li>
+        <li><span>2 novos clientes <b>R$ 1.000</b></span></li>
+        <li><span>3 novos clientes <b>R$ 1.500</b></span></li>
+      </ul>
+      <p>Enquanto outras ações de divulgação exigem investimentos frequentes, seu site é um projeto que você <strong>paga uma vez</strong> e que pode continuar trabalhando por você durante anos.</p>
+      <p class="worth__note">Exemplo ilustrativo: faça a conta com o valor do seu serviço. O retorno depende da sua margem e não há garantia de novos clientes. A renovação anual do domínio é à parte.</p>
     </div>
   </div>
 </section>
@@ -1716,7 +1762,9 @@ p{margin:0}
           </button>
         </h3>
         <div class="faq__a" id="faq-preco" role="region">
-          <div>Os projetos começam em R$ 497 e variam conforme o tamanho da página e se você me envia os textos prontos ou prefere que eu escreva. <a href="#" class="js-wa" style="color:var(--navy); font-weight:600" data-msg="Olá, Daniel! Quero saber o valor para o meu caso. Meu negócio é:">Me chame no WhatsApp</a> que eu te digo o valor do seu caso em poucos minutos.</div>
+          <div>Os projetos do pacote Presença começam em R$&nbsp;497, enquanto o pacote Conversão começa em R$&nbsp;997. Para projetos que exigem uma estrutura mais completa e personalizada, ofereço o pacote Autoridade, com orçamento definido de acordo com as necessidades do seu negócio.
+          <br><br>
+          Em uma <a href="#" class="js-wa" style="color:var(--navy); font-weight:600" data-msg="Olá, Daniel! Quero saber o valor para o meu caso. Meu negócio é:">breve conversa</a>, identificamos qual solução faz mais sentido para você. O valor é combinado antes de iniciar o projeto, sem surpresas. O pagamento é dividido em duas etapas: 50% para começar e 50% na aprovação do site.</div>
         </div>
       </div>
 
@@ -1811,7 +1859,7 @@ p{margin:0}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> <span>Revisão técnica periódica, para a página continuar rápida.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> <span>Pedidos simples costumam sair no mesmo dia ou no dia seguinte.</span></li>
         </ul>
-        <p class="care__foot">Um pedido é uma mensagem com o que mudar, resolvida de uma vez, não importa quantos itens tenha. Fora do plano: seção nova, página nova, redesenho e projeto novo, que são orçados à parte.</p>
+        <p class="care__foot">Um pedido é uma mensagem com o que mudar, resolvida de uma vez, não importa quantos itens tenha. Fora do plano: seção nova, página nova, redesenho e projeto novo, que são orçados à parte. Se cancelar o plano, o site, o domínio e os arquivos continuam seus.</p>
       </article>
 
       <article class="care__card reveal" data-d="1">
@@ -1973,6 +2021,30 @@ const WHATSAPP_NUMERO = '5574981301345';
     }, 4200);
   }
 
+  /* ---- hero: palavra rotativa em "Landing pages para ..." (estática com movimento reduzido) ---- */
+  const heroRotator = document.getElementById('heroRotator');
+
+  if (heroRotator && !reduced) {
+    const rotatorWords = ['Advocacia', 'Clínicas', 'Consultórios', 'Estúdios', 'Cursos'];
+    let rotatorIndex = 0;
+
+    heroRotator.addEventListener('animationend', function (e) {
+      if (e.animationName === 'rotatorOut') {
+        rotatorIndex = (rotatorIndex + 1) % rotatorWords.length;
+        heroRotator.textContent = rotatorWords[rotatorIndex];
+        heroRotator.classList.remove('is-out');
+        heroRotator.classList.add('is-in');
+      } else if (e.animationName === 'rotatorIn') {
+        heroRotator.classList.remove('is-in');
+      }
+    });
+
+    setInterval(function () {
+      heroRotator.classList.remove('is-in');
+      heroRotator.classList.add('is-out');
+    }, 2500);
+  }
+
   /* ---- FAQ sanfona (uma resposta aberta por vez) ---- */
   const faqButtons = document.querySelectorAll('.faq__q');
 
@@ -2129,6 +2201,43 @@ const WHATSAPP_NUMERO = '5574981301345';
     }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
     revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- faixa "em números": conta de 0 até o valor final, uma vez, ao entrar na tela ---- */
+  const countEls = document.querySelectorAll('.stats-strip .count[data-count]');
+
+  if (countEls.length && !reduced && 'IntersectionObserver' in window) {
+    const COUNT_MS = 1200;
+
+    function runCount(el) {
+      const target = parseInt(el.dataset.count, 10);
+      const start = performance.now();
+
+      function frame(now) {
+        const t = Math.min((now - start) / COUNT_MS, 1);
+        const eased = 1 - Math.pow(1 - t, 3); /* ease-out */
+        el.textContent = t < 1 ? String(Math.round(target * eased)) : String(target);
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* reserva a largura do valor final (1ch = 1 algarismo) antes de zerar: sem empurrar o texto */
+    countEls.forEach(function (el) {
+      el.style.minWidth = el.dataset.count.length + 'ch';
+      el.textContent = '0';
+    });
+
+    const countIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          runCount(entry.target);
+          countIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    countEls.forEach(function (el) { countIo.observe(el); });
   }
 })();
 </script>
