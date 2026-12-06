@@ -436,54 +436,53 @@ strong,b{color:var(--ink); font-weight:600}
 /* ============================================================
    2. PORTFÓLIO
    ============================================================ */
-.cases{display:grid; gap:clamp(48px, 5vw, 72px)}
-.case{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(32px, 5vw, 72px); align-items:center}
-.case:nth-child(even) .case__media{order:2}
+.cases__hint{display:none}
+.cases{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(20px, 2.4vw, 28px)}
+.case{
+  display:flex; flex-direction:column; min-width:0; overflow:hidden;
+  border:1px solid var(--line); border-radius:28px; background:var(--gray-bg);
+}
 
 .case__media{
-  position:relative; padding:clamp(16px, 2.4vw, 32px);
-  border:1px solid var(--line); border-radius:28px;
-  background:radial-gradient(100% 80% at 0% 0%, color-mix(in srgb, var(--navy) 26%, transparent), transparent 65%), var(--navy-deep);
+  position:relative; overflow:hidden; padding:clamp(16px, 2vw, 24px) clamp(16px, 2vw, 24px) 0;
+  border-bottom:1px solid var(--line);
+  background:radial-gradient(100% 90% at 0% 0%, color-mix(in srgb, var(--navy) 26%, transparent), transparent 65%), var(--navy-deep);
 }
 .case:nth-child(even) .case__media{
-  background:radial-gradient(100% 80% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%), var(--navy-deep);
+  background:radial-gradient(100% 90% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%), var(--navy-deep);
 }
+/* a moldura sai pela borda de baixo do painel; os 6px escondidos aparecem no hover */
 .case__frame{
-  overflow:hidden; border-radius:14px;
-  border:1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  background:var(--gray-bg); box-shadow:var(--shadow-lg);
+  overflow:hidden; margin-bottom:-6px; border-radius:14px 14px 0 0;
+  border:1px solid color-mix(in srgb, var(--ink) 12%, transparent); border-bottom:0;
+  background:var(--navy-deep); box-shadow:var(--shadow-lg);
   transition:transform .5s cubic-bezier(.2,.7,.2,1);
 }
 .case__frame .browser-bar{height:30px}
 .case__frame .browser-bar__url{font-size:.68rem}
-.case__frame img{width:100%; height:auto}
+.case__frame img{width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; object-position:top}
+.case__frame .case__img--fit{object-fit:contain}
 .case:hover .case__frame{transform:translateY(-6px)}
 
-.case__body{display:flex; flex-direction:column; gap:14px}
+.case__body{display:flex; flex-direction:column; flex:1; gap:10px; padding:clamp(20px, 2.2vw, 28px)}
+.case__top{display:flex; align-items:center; gap:14px}
 .case__n{
-  font-family:var(--ff-display); font-weight:600; font-size:3.4rem; line-height:1; letter-spacing:-.04em;
+  flex:none; font-family:var(--ff-display); font-weight:600; font-size:2.2rem; line-height:1; letter-spacing:-.04em;
   color:transparent; -webkit-text-stroke:1px var(--accent);
 }
-.pseg{font-size:.74rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--navy-tint)}
-.case__body h3{font-size:clamp(1.6rem, 1.1rem + 1.4vw, 2.2rem); letter-spacing:-.03em}
-.pmeta{font-size:.84rem; color:var(--ink-soft)}
-.pdesc{font-size:1.02rem}
+.pseg{font-size:.72rem; font-weight:600; letter-spacing:.12em; line-height:1.45; text-transform:uppercase; color:var(--navy-tint)}
+.case__body h3{font-size:clamp(1.3rem, 1.1rem + .6vw, 1.55rem); letter-spacing:-.03em}
+.pdesc{font-size:.96rem; line-height:1.55}
 .case__only{
-  padding:14px 16px; border-radius:var(--r-md);
+  margin-top:2px; padding:12px 14px; border-radius:var(--r-md);
   border:1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
   background:color-mix(in srgb, var(--accent) 7%, transparent);
-  font-size:.95rem; line-height:1.55;
+  font-size:.92rem; line-height:1.5;
 }
 .case__only b{display:block; margin-bottom:2px; font-family:var(--ff-display); font-weight:600; color:var(--accent)}
 
-.ptags{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
-.ptags li{
-  padding:5px 11px; border-radius:var(--r-full); border:1px solid var(--line);
-  font-size:.76rem; font-weight:500; color:var(--ink-soft); line-height:1.4;
-}
-
 .plink{
-  padding-top:4px;
+  margin-top:auto; padding-top:6px;
   display:inline-flex; align-items:center; gap:8px; align-self:flex-start;
   font-family:var(--ff-display); font-weight:700; font-size:.96rem; color:var(--ink); text-decoration:none;
 }
@@ -699,17 +698,24 @@ strong,b{color:var(--ink); font-weight:600}
    5. COMO FUNCIONA
    ============================================================ */
 .timeline{
-  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:28px;
-  margin:0; padding:0; list-style:none;
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0 28px;
+  margin:0; padding:clamp(24px, 3vw, 36px); list-style:none;
+  border:1px solid var(--line); border-radius:var(--r-lg); background:var(--gray-bg);
 }
-.tstep{position:relative; padding-top:22px; border-top:1px solid var(--line)}
-.tstep:first-child{border-top-color:var(--accent)}
+.tstep{position:relative; display:grid; align-content:start; row-gap:6px}
 .tstep__n{
-  display:block; font-family:var(--ff-display); font-weight:600; font-size:2.6rem; line-height:1; letter-spacing:-.04em;
-  color:var(--accent);
+  position:relative; z-index:1; display:grid; place-items:center;
+  width:44px; height:44px; margin-bottom:8px; border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background:var(--navy-deep);
+  font-family:var(--ff-display); font-weight:700; font-size:.95rem; letter-spacing:-.02em; color:var(--accent);
 }
-.tstep h3{margin-top:18px}
-.tstep p{margin-top:8px; font-size:.95rem}
+/* linha que liga uma etapa à próxima */
+.tstep:not(:last-child)::after{
+  content:""; position:absolute; top:22px; left:56px; right:-16px; height:1px;
+  background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, var(--line)), var(--line));
+}
+.tstep h3{font-size:1.08rem}
+.tstep p{font-size:.92rem; line-height:1.55}
 
 .safe{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; margin-top:clamp(56px, 7vw, 88px)}
 .safe__card{padding:26px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--gray-bg)}
@@ -988,7 +994,6 @@ html:not(.js-on) .burger{visibility:hidden}
   .bento{grid-template-columns:repeat(2, minmax(0,1fr))}
   .bx--wa,.bx--id,.bx--org{grid-column:span 2}
   .bx--mob,.bx--google,.bx--speed,.bx--me{grid-column:span 1}
-  .timeline{grid-template-columns:repeat(2, minmax(0,1fr)); gap:40px 28px}
   .faq-layout{grid-template-columns:1fr}
   .faq-layout .section-head{position:static}
 }
@@ -1002,11 +1007,14 @@ html:not(.js-on) .burger{visibility:hidden}
   .plans{grid-template-columns:1fr; max-width:560px; margin:0 auto}
   .worth{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
-  .case{grid-template-columns:minmax(0,1fr); gap:28px}
-  .case:nth-child(even) .case__media{order:0}
   .about__media{max-width:460px}
   .care{grid-template-columns:1fr}
   .safe{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr; gap:22px}
+  .tstep{grid-template-columns:44px minmax(0,1fr); column-gap:16px; row-gap:2px}
+  .tstep__n{grid-row:span 2; margin:0}
+  .tstep h3{align-self:end}
+  .tstep:not(:last-child)::after{top:52px; bottom:-14px; left:22px; right:auto; width:1px; height:auto; background:var(--line)}
 }
 
 @media (max-width:760px){
@@ -1025,6 +1033,15 @@ html:not(.js-on) .burger{visibility:hidden}
   .fit{grid-template-columns:1fr}
   .pick,.show,.visit{display:none}
   .hstrip{display:block; margin-top:28px}
+  .cases__hint{display:flex; align-items:center; gap:10px; margin:-8px 0 14px; font-size:.88rem}
+  .cases__hint svg{width:30px; height:12px; flex:none; color:var(--accent)}
+  .cases{
+    display:flex; gap:14px; margin:0 -20px; padding:0 20px 8px;
+    overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px; scrollbar-width:none;
+  }
+  .cases::-webkit-scrollbar{display:none}
+  .case{flex:none; width:84%; scroll-snap-align:start; border-radius:22px}
+  .case:hover .case__frame{transform:none}
 }
 
 @media (max-width:640px){
@@ -1037,15 +1054,11 @@ html:not(.js-on) .burger{visibility:hidden}
   .pill__more{display:none}
   .hfacts li{padding:16px 18px}
   .section--alt::before{inset:0 6px; border-radius:28px}
-  .case__media{padding:12px; border-radius:20px}
-  .case__n{font-size:2.6rem}
   .bento{grid-template-columns:1fr}
   .bx--wa,.bx--mob,.bx--google,.bx--speed,.bx--me,.bx--id,.bx--org{grid-column:auto}
   .bx__vis{padding:24px 20px 0; min-height:180px}
   .bx__txt{padding:20px 20px 22px}
   .fan{height:170px}
-  .timeline{grid-template-columns:1fr; gap:28px}
-  .tstep__n{font-size:2.2rem}
   .stats-strip__item{padding:18px}
   /* no celular as duas caixas ficam uma embaixo da outra: lado a lado, "tratamentos" quebraria no meio */
   .worth__result{grid-template-columns:1fr}
@@ -1065,7 +1078,8 @@ html:not(.js-on) .burger{visibility:hidden}
 
 @media (max-width:360px){
   .container{padding:0 16px}
-  .hstrip__list{margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scroll-padding-inline:16px}
+  .hstrip__list,
+  .cases{margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scroll-padding-inline:16px}
   .hero h1{font-size:2rem; letter-spacing:-.04em}
   .stats-strip{grid-template-columns:1fr}
   .stats-strip__item{border-left:0}
@@ -1246,37 +1260,33 @@ html:not(.js-on) .burger{visibility:hidden}
     <div class="section-head section-head--split reveal">
       <span class="kicker">Projetos</span>
       <h2>Quatro sites no ar. Cada um com a cara do seu dono.</h2>
-      <p class="lead">Cada projeto foi desenhado a partir do cliente daquele negócio. Por isso cada um tem uma parte que só ele tem, e é ela que você vê aqui.</p>
+      <p class="lead">Cada um foi desenhado a partir do cliente daquele negócio e tem uma parte que só ele tem. É ela que você vê aqui.</p>
     </div>
 
     <!-- PARA ADICIONAR UM PROJETO: copie um <article class="case"> inteiro, cole no fim da lista
          e troque número, textos, link e a imagem (um print da parte que só aquele site tem,
-         1280 px de largura, em .webp). Os projetos alternam de lado sozinhos. -->
-    <div class="cases">
+         1280 px de largura, em .webp, mais a cópia de 640 px). Os cartões ficam dois por linha
+         no computador e lado a lado, para deslizar, no celular. Mantenha os textos curtos:
+         uma frase na descrição e uma no "Só nesse site". -->
+    <p class="cases__hint" aria-hidden="true">Deslize para ver os quatro <svg><use href="#i-arrow-r"/></svg></p>
+    <div class="cases reveal">
 
-      <article class="case reveal" id="case-anna">
+      <article class="case" id="case-anna">
         <div class="case__media">
           <div class="case__frame">
             <div class="browser-bar" aria-hidden="true">
               <span class="browser-bar__dots"><i></i><i></i><i></i></span>
               <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>annaliviapsi.com.br</span>
             </div>
-            <img src="assets/img/case-anna.webp" srcset="assets/img/case-anna-640.webp 640w, assets/img/case-anna.webp 1280w" sizes="(max-width: 760px) calc(100vw - 68px), (max-width: 900px) 86vw, 540px" width="1280" height="1130" loading="lazy"
+            <img src="assets/img/case-anna.webp" srcset="assets/img/case-anna-640.webp 640w, assets/img/case-anna.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1240px) 46vw, 560px" width="1280" height="1130" loading="lazy"
                  alt="Autoavaliação do site da psicóloga Anna Lívia, com as frases para marcar e o campo que monta a mensagem para o WhatsApp">
           </div>
         </div>
         <div class="case__body">
-          <span class="case__n" aria-hidden="true">01</span>
-          <p class="pseg">Psicologia clínica</p>
+          <div class="case__top"><span class="case__n" aria-hidden="true">01</span><p class="pseg">Psicologia clínica · Pacote Autoridade</p></div>
           <h3>Anna Lívia</h3>
-          <p class="pmeta">Psicologia clínica · TCC · Petrolina-PE · 2026</p>
-          <p class="pdesc">Adolescente e adulto que vive de autocobrança raramente admite que precisa de ajuda. A página abre com uma autoavaliação para a pessoa se reconhecer antes de qualquer termo técnico e guia o resto em quatro passos, do primeiro contato à primeira sessão.</p>
-          <p class="case__only"><b>Só nesse site</b>Uma autoavaliação: a pessoa marca o que sente e a mensagem para o WhatsApp já sai escrita, sem nada ficar guardado no site.</p>
-          <ul class="ptags" aria-label="Destaques do projeto">
-            <li>Pacote Autoridade</li>
-            <li>Autoavaliação interativa</li>
-            <li>Política de privacidade</li>
-          </ul>
+          <p class="pdesc">Para quem vive de autocobrança e custa a pedir ajuda.</p>
+          <p class="case__only"><b>Só nesse site</b>Uma autoavaliação: a pessoa marca o que sente e a mensagem para o WhatsApp já sai escrita.</p>
           <a class="plink" href="https://annaliviapsi.com.br/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site da psicóloga Anna Lívia (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1284,29 +1294,22 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
       </article>
 
-      <article class="case reveal" id="case-luis">
+      <article class="case" id="case-luis">
         <div class="case__media">
           <div class="case__frame">
             <div class="browser-bar" aria-hidden="true">
               <span class="browser-bar__dots"><i></i><i></i><i></i></span>
               <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>luiseduardoadv.com.br</span>
             </div>
-            <img src="assets/img/case-luis.webp" srcset="assets/img/case-luis-640.webp 640w, assets/img/case-luis.webp 1280w" sizes="(max-width: 760px) calc(100vw - 68px), (max-width: 900px) 86vw, 540px" width="1280" height="1000" loading="lazy"
+            <img src="assets/img/case-luis.webp" srcset="assets/img/case-luis-640.webp 640w, assets/img/case-luis.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1240px) 46vw, 560px" width="1280" height="1000" loading="lazy"
                  alt="Seção “Você se identifica com alguma destas situações?” do site do Dr. Luis Eduardo, com oito situações do INSS em cartões">
           </div>
         </div>
         <div class="case__body">
-          <span class="case__n" aria-hidden="true">02</span>
-          <p class="pseg">Advocacia previdenciária</p>
-          <h3>Dr. Luis Eduardo Rodrigues de Melo</h3>
-          <p class="pmeta">Advocacia previdenciária · INSS · Petrolina-PE · 2026</p>
-          <p class="pdesc">Público que abre a internet pelo celular e desiste na primeira palavra difícil. Página sem “advoguês”, organizada por situação, para a pessoa se reconhecer em dois segundos.</p>
-          <p class="case__only"><b>Só nesse site</b>As situações do INSS em cartões. A pessoa toca na que está vivendo e vê na hora o que pode ser feito.</p>
-          <ul class="ptags" aria-label="Destaques do projeto">
-            <li>Pacote Autoridade</li>
-            <li>Mobile-first</li>
-            <li>Política de privacidade</li>
-          </ul>
+          <div class="case__top"><span class="case__n" aria-hidden="true">02</span><p class="pseg">Advocacia previdenciária · Pacote Autoridade</p></div>
+          <h3>Dr. Luis Eduardo</h3>
+          <p class="pdesc">Sem “advoguês”, para quem resolve tudo pelo celular.</p>
+          <p class="case__only"><b>Só nesse site</b>As situações do INSS em cartões: a pessoa toca na que está vivendo e vê o que pode ser feito.</p>
           <a class="plink" href="https://www.luiseduardoadv.com.br/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site do Dr. Luis Eduardo Rodrigues de Melo (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1314,29 +1317,22 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
       </article>
 
-      <article class="case reveal" id="case-campus">
+      <article class="case" id="case-campus">
         <div class="case__media">
           <div class="case__frame">
             <div class="browser-bar" aria-hidden="true">
               <span class="browser-bar__dots"><i></i><i></i><i></i></span>
               <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>campus-copy-landing-page.vercel.app</span>
             </div>
-            <img src="assets/img/case-campus.webp" srcset="assets/img/case-campus-640.webp 640w, assets/img/case-campus.webp 1280w" sizes="(max-width: 760px) calc(100vw - 68px), (max-width: 900px) 86vw, 540px" width="1280" height="640" loading="lazy"
+            <img class="case__img--fit" src="assets/img/case-campus.webp" srcset="assets/img/case-campus-640.webp 640w, assets/img/case-campus.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1240px) 46vw, 560px" width="1280" height="640" loading="lazy"
                  alt="Seção “Resolva tudo em 3 passos simples” do site da Campus Copy, com os passos em ciano, magenta e amarelo">
           </div>
         </div>
         <div class="case__body">
-          <span class="case__n" aria-hidden="true">03</span>
-          <p class="pseg">Gráfica e impressão</p>
+          <div class="case__top"><span class="case__n" aria-hidden="true">03</span><p class="pseg">Gráfica e impressão · Pacote Conversão</p></div>
           <h3>Campus Copy</h3>
-          <p class="pmeta">Gráfica e impressão rápida · Petrolina-PE · 2026</p>
-          <p class="pdesc">Gráfica presencial que também atende pelo WhatsApp: o cliente manda o PDF e recebe o orçamento sem sair de casa. A página separa o que se imprime para estudante do que se imprime para empresa, antes de qualquer pergunta.</p>
-          <p class="case__only"><b>Só nesse site</b>O pedido em três passos com as cores da impressão: falar com a gráfica, mandar o arquivo e retirar pronto.</p>
-          <ul class="ptags" aria-label="Destaques do projeto">
-            <li>Pacote Conversão</li>
-            <li>Dois públicos</li>
-            <li>SEO local</li>
-          </ul>
+          <p class="pdesc">Separa o que é para estudante do que é para empresa, logo de cara.</p>
+          <p class="case__only"><b>Só nesse site</b>O pedido em três passos com as cores da impressão: chamar, mandar o arquivo e retirar pronto.</p>
           <a class="plink" href="https://campus-copy-landing-page.vercel.app/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site da Campus Copy (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1344,29 +1340,22 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
       </article>
 
-      <article class="case reveal" id="case-benicio">
+      <article class="case" id="case-benicio">
         <div class="case__media">
           <div class="case__frame">
             <div class="browser-bar" aria-hidden="true">
               <span class="browser-bar__dots"><i></i><i></i><i></i></span>
               <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>drallyssonbenicio.vercel.app</span>
             </div>
-            <img src="assets/img/case-benicio.webp" srcset="assets/img/case-benicio-640.webp 640w, assets/img/case-benicio.webp 1280w" sizes="(max-width: 760px) calc(100vw - 68px), (max-width: 900px) 86vw, 540px" width="1280" height="740" loading="lazy"
+            <img src="assets/img/case-benicio.webp" srcset="assets/img/case-benicio-640.webp 640w, assets/img/case-benicio.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1240px) 46vw, 560px" width="1280" height="740" loading="lazy"
                  alt="Seção dos dois advogados do site Benício Advogados, cada um com foto, área de atuação e botão próprio">
           </div>
         </div>
         <div class="case__body">
-          <span class="case__n" aria-hidden="true">04</span>
-          <p class="pseg">Advocacia criminal e imobiliária</p>
+          <div class="case__top"><span class="case__n" aria-hidden="true">04</span><p class="pseg">Advocacia criminal e imobiliária · Pacote Autoridade</p></div>
           <h3>Benício Advogados</h3>
-          <p class="pmeta">Advocacia criminal e imobiliária · Petrolina-PE · 2026</p>
-          <p class="pdesc">Dois públicos com urgências opostas no mesmo site. A página separa os caminhos no primeiro clique e manda cada visitante para o advogado certo, com a mensagem já escrita.</p>
-          <p class="case__only"><b>Só nesse site</b>Um caminho para cada advogado: quem precisa de defesa criminal fala com o Allysson, quem precisa de assessoria imobiliária fala com o Emmanuel.</p>
-          <ul class="ptags" aria-label="Destaques do projeto">
-            <li>Pacote Autoridade</li>
-            <li>Copy completo</li>
-            <li>SEO técnico</li>
-          </ul>
+          <p class="pdesc">Dois públicos com urgências opostas no mesmo site.</p>
+          <p class="case__only"><b>Só nesse site</b>Um caminho para cada advogado, com a mensagem para o WhatsApp já escrita.</p>
           <a class="plink" href="https://drallyssonbenicio.vercel.app/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site do Benício Advogados (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1529,8 +1518,8 @@ html:not(.js-on) .burger{visibility:hidden}
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="kicker">Onde o site entra</span>
-      <h2>O site não substitui o seu Instagram. Ele completa.</h2>
-      <p class="lead">O Instagram mostra o seu dia a dia. O Google traz quem já está procurando. O site junta tudo em um endereço que é seu e leva a pessoa até a conversa.</p>
+      <h2>O site não substitui o seu Instagram. Ele complementa.</h2>
+      <p class="lead">O Instagram mostra o seu dia a dia. O Google traz quem já está procurando. O site é um complemento importante: reúne o que você faz em um endereço que é seu e leva a pessoa até a conversa.</p>
     </div>
 
     <ol class="flow reveal" data-d="1" aria-label="Caminho do cliente até o atendimento">
@@ -1603,26 +1592,26 @@ html:not(.js-on) .burger{visibility:hidden}
       <p class="lead">Quatro etapas claras, acompanhadas direto comigo. Você sabe exatamente onde estamos em cada momento, e o seu tempo investido é pouco: cerca de 40 minutos no projeto todo.</p>
     </div>
 
-    <ol class="timeline">
-      <li class="tstep reveal">
+    <ol class="timeline reveal">
+      <li class="tstep">
         <span class="tstep__n" aria-hidden="true">01</span>
         <h3>Alinhamento</h3>
-        <p>Você escolhe o pacote e me conta sobre o seu negócio, o seu público e o que precisa aparecer no site.</p>
+        <p>Você escolhe o pacote e me conta sobre o negócio e o seu público.</p>
       </li>
-      <li class="tstep reveal" data-d="1">
+      <li class="tstep">
         <span class="tstep__n" aria-hidden="true">02</span>
         <h3>Materiais</h3>
-        <p>Você envia textos, fotos e logotipo. No pacote Autoridade, os textos ficam por minha conta.</p>
+        <p>Você envia textos, fotos e logotipo. No pacote Autoridade, os textos são comigo.</p>
       </li>
-      <li class="tstep reveal" data-d="2">
+      <li class="tstep">
         <span class="tstep__n" aria-hidden="true">03</span>
         <h3>Mão na massa</h3>
-        <p>Eu desenvolvo o design e a estrutura completa da página dentro do prazo combinado.</p>
+        <p>Eu desenvolvo o design e a página completa no prazo combinado.</p>
       </li>
-      <li class="tstep reveal" data-d="3">
+      <li class="tstep">
         <span class="tstep__n" aria-hidden="true">04</span>
         <h3>Revisão e publicação</h3>
-        <p>Você aprova, fazemos os ajustes inclusos no pacote e o seu site vai pro ar.</p>
+        <p>Você aprova, fazemos os ajustes inclusos e o site vai pro ar.</p>
       </li>
     </ol>
 

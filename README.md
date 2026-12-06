@@ -99,8 +99,9 @@ Na seção `PROJETOS`, copie um bloco inteiro `<article class="case"> ... </arti
 e cole no fim da lista `.cases`. Troque número, textos, link e a imagem: um print
 da parte que só aquele site tem (1280 px de largura, em `.webp`, com o nome
 `case-NOME.webp`), mais uma cópia com 640 px de largura, `case-NOME-640.webp`,
-que é a que o celular baixa (ajuste o `srcset` do bloco). Os projetos alternam
-de lado sozinhos.
+que é a que o celular baixa (ajuste o `srcset` do bloco). Os cartões ficam dois
+por linha no computador e lado a lado, para deslizar, no celular. Mantenha os
+textos curtos: uma frase na descrição e uma no "Só nesse site".
 
 O projeto novo também entra na vitrine do topo: uma aba em `.tabs` e uma linha
 na lista `PROJ` do script (prints `NOME-computador.webp` e `NOME-celular.webp`),
