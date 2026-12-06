@@ -61,7 +61,7 @@ Está em **uma linha só**, no início do `<script>`, no fim do `index.html`:
 const WHATSAPP_NUMERO = '5574981301345';
 ```
 
-Os 12 botões da página puxam desse único lugar, cada um com uma mensagem
+Os 14 botões da página puxam desse único lugar, cada um com uma mensagem
 pré-preenchida diferente (definida no atributo `data-msg` de cada botão).
 
 ### 2. Domínio
@@ -95,23 +95,21 @@ nenhuma.
 
 ## Como adicionar um projeto novo
 
-Na seção `PROJETOS REALIZADOS`, copie um bloco inteiro
-`<a class="proj-card"> ... </a>` e cole abaixo. Existe um modelo comentado
-logo depois do card de chamada ("Seu projeto pode ser o próximo"), pronto
-para preencher — cole seu novo card antes dele, para o card de chamada
-continuar por último.
+Na seção `PROJETOS`, copie um bloco inteiro `<article class="case"> ... </article>`
+e cole no fim da lista `.cases`. Troque número, textos, link e a imagem: um print
+da parte que só aquele site tem (1280 px de largura, em `.webp`, com o nome
+`case-NOME.webp`), mais uma cópia com 640 px de largura, `case-NOME-640.webp`,
+que é a que o celular baixa (ajuste o `srcset` do bloco). Os projetos alternam
+de lado sozinhos.
 
-O carrossel se ajusta sozinho:
+O projeto novo também entra na vitrine do topo: uma aba em `.tabs` e uma linha
+na lista `PROJ` do script (prints `NOME-computador.webp` e `NOME-celular.webp`),
+e um item na faixa de prévias do celular (`.hstrip__list`), que usa uma cópia
+leve do print do celular com 400 px de largura: `NOME-celular-mini.webp`.
 
-| Projetos | Comportamento |
-|---|---|
-| 1 | card único centralizado, sem controles |
-| 2 | lado a lado, com setas e indicadores |
-| 3 ou mais | carrossel com swipe no celular |
-
-Não esqueça de atualizar o contador da seção (`<span class="counter"><b>3</b>`)
-e a frase do bloco "Seu segmento não está aqui?", que cita os segmentos já
-atendidos por nome.
+Não esqueça de atualizar "Quatro sites no ar" (título da seção e indicador do
+topo) e a frase do bloco "Seu segmento não está aqui?", que cita os segmentos
+já atendidos por nome.
 
 ---
 
@@ -134,31 +132,46 @@ Depois de apontar o domínio, atualize `robots.txt` e `sitemap.xml`.
 **Verde é ação.** `#25D366` só em botão que leva ao WhatsApp. Nunca na
 logo, nunca em decoração. É o que faz o verde significar algo.
 
-**Marinho é a marca.** `#1E3A8A` em títulos, ícones e no símbolo.
+**Tema escuro nos tokens.** Todas as cores ficam no `:root`. Os nomes antigos
+dos tokens foram mantidos para nada quebrar, e cada um tem um comentário com o
+papel que cumpre agora (por exemplo, `--navy-deep` é o fundo da página).
+
+**Azul é a marca.** `#2E6BFF` e `#78A2FF` em destaques, ícones e detalhes.
+
+**Âmbar é o detalhe.** `#F2B65A` com moderação: números, selos e o rótulo
+de cada seção. Nunca em botão e nunca em texto longo.
 
 **Sem localStorage.** Se você for editar com IA, saiba que a página não
 usa nem precisa de armazenamento no navegador.
+
+**Funciona sem JavaScript.** Os links de WhatsApp já vêm completos no HTML, e o que
+fica escondido até aparecer (animação ao rolar, respostas do FAQ) só se esconde
+depois que o script termina sem erro e marca a página com a classe `js-on`.
+Se o script falhar, tudo continua visível.
 
 **Movimento reduzido respeitado.** Há um bloco
 `@media (prefers-reduced-motion: reduce)` que desliga as animações para
 quem configurou isso no sistema. Não remova.
 
 **Acessibilidade.** Foco visível no teclado, `aria-expanded` no menu e no
-FAQ, `alt` em todas as imagens. Ao adicionar seção, mantenha o padrão.
+FAQ, `aria-pressed` nas abas da vitrine do topo, `alt` em todas as imagens.
+Ao adicionar seção, mantenha o padrão.
 
 ---
 
 ## Paleta
 
-| Uso | Hex |
-|---|---|
-| Marinho da marca | `#1E3A8A` |
-| Texto | `#0F172A` |
-| Texto secundário | `#475569` |
-| Fundo alternado | `#F9FAFB` |
-| Bordas | `#E6EAF1` |
-| Ação, WhatsApp | `#25D366` |
+| Uso | Token | Hex |
+|---|---|---|
+| Fundo principal | `--navy-deep` | `#05070D` |
+| Superfícies e cards | `--gray-bg` | `#0B101B` |
+| Bordas e divisores | `--line` | `#1A2334` |
+| Azul da marca | `--navy` | `#2E6BFF` |
+| Azul claro (destaques) | `--navy-tint` | `#78A2FF` |
+| Âmbar (detalhes) | `--accent` | `#F2B65A` |
+| Âmbar escuro | `--accent-deep` | `#C99239` |
+| Texto | `--ink` | `#EEF2FA` |
+| Texto secundário | `--ink-soft` | `#8E9AB0` |
+| Ação, WhatsApp | `--wa` | `#25D366` |
 
-Tipografia: **Plus Jakarta Sans** nos títulos, **Inter** no texto.
-A Fraunces e a Cormorant Garamond são carregadas apenas para a prévia do
-projeto do Benício no carrossel.
+Tipografia: **Sora** nos títulos, **Manrope** no texto.
