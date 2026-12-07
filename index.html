@@ -438,7 +438,8 @@ strong,b{color:var(--ink); font-weight:600}
    ============================================================ */
 .cases__hint,
 .rail-hint,
-.worth-toggle{display:none}
+.worth-toggle,
+.faq-more{display:none}
 .cases{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(20px, 2.4vw, 28px)}
 .case{
   display:flex; flex-direction:column; min-width:0; overflow:hidden;
@@ -1076,6 +1077,41 @@ html:not(.js-on) .burger{visibility:hidden}
   .js-on .worth{display:none; margin-top:12px}
   .js-on .worth.is-open{display:grid}
 
+  /* fatos do topo numa fileira para deslizar */
+  .hfacts{
+    display:flex; gap:10px; margin-left:-20px; margin-right:-20px; padding:0 20px 6px;
+    border:0; border-radius:0; background:none;
+    overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px; scrollbar-width:none;
+  }
+  .hfacts::-webkit-scrollbar{display:none}
+  .hfacts li{
+    flex:none; width:62%; scroll-snap-align:start;
+    border:1px solid var(--line); border-radius:var(--r-md);
+    background:color-mix(in srgb, var(--gray-bg) 70%, transparent);
+  }
+
+  /* perguntas: as 5 principais; o botão mostra o resto */
+  .js-on .faq:not(.is-all) .faq__item:nth-child(n+6){display:none}
+  .js-on .faq-more{
+    display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; margin-top:16px;
+    border:1px solid var(--line); border-radius:var(--r-full); background:transparent; cursor:pointer;
+    font-family:var(--ff-display); font-weight:700; font-size:.95rem; color:var(--ink);
+  }
+  .js-on .faq-more[hidden]{display:none}
+
+  /* sobre: um parágrafo, foto mais baixa */
+  .about__more{display:none}
+  .about__lead{margin-top:16px}
+  .ways{margin-top:22px}
+  .ways li{padding:12px 0}
+
+  /* plano de cuidado mais compacto */
+  .care-head{margin-top:56px}
+  .care__card{padding:22px 20px}
+  .care__list{gap:9px; margin-top:16px}
+  .care__list li{font-size:.9rem; line-height:1.5}
+  .care__foot{margin-top:16px; padding-top:14px; font-size:.8rem; line-height:1.5}
+
   /* caminho do cliente em duas colunas */
   .flow{grid-template-columns:1fr 1fr; gap:12px}
   .flow__arrow{display:none}
@@ -1093,7 +1129,7 @@ html:not(.js-on) .burger{visibility:hidden}
   .section--alt::before{inset:0 6px; border-radius:28px}
   :root{--pad-section:56px}
   .section-head{margin-bottom:32px}
-  .about__photo{aspect-ratio:1 / 1}
+  .about__photo{aspect-ratio:4 / 3}
   .bento{grid-template-columns:1fr}
   .bx--wa,.bx--mob,.bx--google,.bx--speed,.bx--me,.bx--id,.bx--org{grid-column:auto}
   .bx__vis{padding:24px 20px 0; min-height:180px}
@@ -1117,7 +1153,7 @@ html:not(.js-on) .burger{visibility:hidden}
 
 @media (max-width:360px){
   .container{padding:0 16px}
-  .hstrip__list,
+  .hstrip__list,.hfacts,
   .cases,.bento,.fit,.safe,.plans,.care{margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scroll-padding-inline:16px}
   .hero h1{font-size:2rem; letter-spacing:-.04em}
   .stats-strip{grid-template-columns:1fr}
@@ -1935,7 +1971,7 @@ html:not(.js-on) .burger{visibility:hidden}
       <h2>Você fala direto com quem faz o seu site.</h2>
       <div class="about__lead">
         <p>Olá, sou Daniel Cruz. Tenho certificação em copywriting e venho do atendimento e das vendas. Por isso eu não entrego apenas “sites bonitos”: entrego uma etapa do seu processo comercial funcionando.</p>
-        <p>Atuo em atendimento remoto desde 2018, com experiência comprovada em vendas B2C. Esse tempo do outro lado da conversa me mostrou as perguntas que todo cliente faz antes de fechar e o ponto em que a pessoa esfria e desiste. A sua página é pensada para responder isso antes que o cliente precise perguntar.</p>
+        <p class="about__more">Atuo em atendimento remoto desde 2018, com experiência comprovada em vendas B2C. Esse tempo do outro lado da conversa me mostrou as perguntas que todo cliente faz antes de fechar e o ponto em que a pessoa esfria e desiste. A sua página é pensada para responder isso antes que o cliente precise perguntar.</p>
       </div>
 
       <ul class="ways">
@@ -1968,7 +2004,7 @@ html:not(.js-on) .burger{visibility:hidden}
       </a>
     </div>
 
-    <div class="faq reveal" data-d="1">
+    <div class="faq reveal" data-d="1" id="faqList">
       <div class="faq__item">
         <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-preco">Quanto custa?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-preco" role="region">
@@ -2048,6 +2084,7 @@ html:not(.js-on) .burger{visibility:hidden}
           <div>Trabalhamos com total transparência. É possível adicionar seções extras, adequação à LGPD, integração com agenda e outros itens como serviços adicionais, conforme a sua necessidade cresce. Se você contratou um pacote menor e depois quiser subir, eu cobro só a diferença.</div>
         </div>
       </div>
+      <button class="faq-more" type="button" aria-expanded="false" aria-controls="faqList">Ver as outras perguntas</button>
     </div>
 
     </div>
@@ -2359,6 +2396,17 @@ const WHATSAPP_NUMERO = '5574981301345';
   }
 
   /* ---- FAQ sanfona (uma resposta aberta por vez) ---- */
+  const faqMore = document.querySelector('.faq-more');
+  const faqList = document.getElementById('faqList');
+  if (faqMore && faqList) {
+    faqMore.addEventListener('click', function () {
+      faqList.classList.add('is-all');
+      faqMore.setAttribute('aria-expanded', 'true');
+      faqMore.hidden = true;
+      const next = faqList.querySelectorAll('.faq__q')[5];
+      if (next) next.focus();
+    });
+  }
   const faqButtons = document.querySelectorAll('.faq__q');
   faqButtons.forEach(function (btn) { btn.setAttribute('aria-expanded', 'false'); });
 
