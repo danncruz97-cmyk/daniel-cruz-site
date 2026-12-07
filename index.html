@@ -436,7 +436,9 @@ strong,b{color:var(--ink); font-weight:600}
 /* ============================================================
    2. PORTFÓLIO
    ============================================================ */
-.cases__hint{display:none}
+.cases__hint,
+.rail-hint,
+.worth-toggle{display:none}
 .cases{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(20px, 2.4vw, 28px)}
 .case{
   display:flex; flex-direction:column; min-width:0; overflow:hidden;
@@ -1033,15 +1035,50 @@ html:not(.js-on) .burger{visibility:hidden}
   .fit{grid-template-columns:1fr}
   .pick,.show,.visit{display:none}
   .hstrip{display:block; margin-top:28px}
-  .cases__hint{display:flex; align-items:center; gap:10px; margin:-8px 0 14px; font-size:.88rem}
-  .cases__hint svg{width:30px; height:12px; flex:none; color:var(--accent)}
-  .cases{
-    display:flex; gap:14px; margin:0 -20px; padding:0 20px 8px;
+  /* celular: blocos de cartões viram uma fileira para deslizar, com o próximo cartão aparecendo na borda */
+  .rail-hint{display:flex; align-items:center; gap:10px; margin:-8px 0 14px; font-size:.88rem}
+  .rail-hint svg{width:30px; height:12px; flex:none; color:var(--accent)}
+  .cases,.bento,.fit,.safe,.plans,.care{
+    display:flex; gap:14px; max-width:none; margin-left:-20px; margin-right:-20px; padding:0 20px 8px;
     overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px; scrollbar-width:none;
   }
-  .cases::-webkit-scrollbar{display:none}
-  .case{flex:none; width:84%; scroll-snap-align:start; border-radius:22px}
+  .cases::-webkit-scrollbar,.bento::-webkit-scrollbar,.fit::-webkit-scrollbar,
+  .safe::-webkit-scrollbar,.plans::-webkit-scrollbar,.care::-webkit-scrollbar{display:none}
+  .cases > *,.bento > *,.fit > *,.safe > *,.plans > *,.care > *{flex:none; width:84%; scroll-snap-align:start}
+  /* cartões fora da tela não esperam a animação de entrada */
+  .js-on .bento > .reveal,.js-on .safe > .reveal,.js-on .plans > .reveal,.js-on .care > .reveal{opacity:1; transform:none; transition:none}
+  .case{border-radius:22px}
   .case:hover .case__frame{transform:none}
+  .fit,.safe,.rail-hint + .fit{margin-top:0}
+  .rail-hint:has(+ .fit),.rail-hint:has(+ .safe){margin-top:36px}
+  .plans{padding-top:14px}
+  .plans > .plan--featured{order:-1}
+  .plan{padding:30px 22px 24px}
+
+  /* calculadora recolhida atrás de um botão (só com JavaScript) */
+  .js-on .worth-toggle{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%;
+    margin-top:36px; padding:18px 20px; text-align:left; cursor:pointer;
+    border:1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius:var(--r-lg);
+    background:radial-gradient(80% 140% at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%), var(--gray-bg);
+    color:var(--ink-soft);
+  }
+  .worth-toggle__txt{font-size:.88rem; line-height:1.45}
+  .worth-toggle__txt b{display:block; margin-bottom:2px; font-family:var(--ff-display); font-weight:700; font-size:1.05rem; color:var(--ink)}
+  .worth-toggle__ic{
+    position:relative; flex:none; width:34px; height:34px; border-radius:50%;
+    border:1px solid color-mix(in srgb, var(--accent) 50%, var(--line)); color:var(--accent);
+  }
+  .worth-toggle__ic::before,
+  .worth-toggle__ic::after{content:""; position:absolute; left:50%; top:50%; width:12px; height:1.5px; margin:-.75px 0 0 -6px; background:currentColor; border-radius:2px; transition:transform .25s ease}
+  .worth-toggle__ic::after{transform:rotate(90deg)}
+  .worth-toggle[aria-expanded="true"] .worth-toggle__ic::after{transform:rotate(0)}
+  .js-on .worth{display:none; margin-top:12px}
+  .js-on .worth.is-open{display:grid}
+
+  /* caminho do cliente em duas colunas */
+  .flow{grid-template-columns:1fr 1fr; gap:12px}
+  .flow__arrow{display:none}
 }
 
 @media (max-width:640px){
@@ -1054,6 +1091,9 @@ html:not(.js-on) .burger{visibility:hidden}
   .pill__more{display:none}
   .hfacts li{padding:16px 18px}
   .section--alt::before{inset:0 6px; border-radius:28px}
+  :root{--pad-section:56px}
+  .section-head{margin-bottom:32px}
+  .about__photo{aspect-ratio:1 / 1}
   .bento{grid-template-columns:1fr}
   .bx--wa,.bx--mob,.bx--google,.bx--speed,.bx--me,.bx--id,.bx--org{grid-column:auto}
   .bx__vis{padding:24px 20px 0; min-height:180px}
@@ -1064,7 +1104,6 @@ html:not(.js-on) .burger{visibility:hidden}
   .worth__result{grid-template-columns:1fr}
   .worth__box{padding:16px}
   .stats-strip__item b{font-size:1.4rem}
-  .plan{padding:30px 22px 24px}
   .work__more{padding:24px 22px}
   .work__more .btn{width:100%}
   .faq__a > div{padding-right:4px}
@@ -1079,7 +1118,7 @@ html:not(.js-on) .burger{visibility:hidden}
 @media (max-width:360px){
   .container{padding:0 16px}
   .hstrip__list,
-  .cases{margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scroll-padding-inline:16px}
+  .cases,.bento,.fit,.safe,.plans,.care{margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scroll-padding-inline:16px}
   .hero h1{font-size:2rem; letter-spacing:-.04em}
   .stats-strip{grid-template-columns:1fr}
   .stats-strip__item{border-left:0}
@@ -1268,7 +1307,7 @@ html:not(.js-on) .burger{visibility:hidden}
          1280 px de largura, em .webp, mais a cópia de 640 px). Os cartões ficam dois por linha
          no computador e lado a lado, para deslizar, no celular. Mantenha os textos curtos:
          uma frase na descrição e uma no "Só nesse site". -->
-    <p class="cases__hint" aria-hidden="true">Deslize para ver os quatro <svg><use href="#i-arrow-r"/></svg></p>
+    <p class="rail-hint" aria-hidden="true">Deslize para ver os quatro <svg><use href="#i-arrow-r"/></svg></p>
     <div class="cases reveal">
 
       <article class="case" id="case-anna">
@@ -1388,6 +1427,7 @@ html:not(.js-on) .burger{visibility:hidden}
       <h2>Cada detalhe pensado para o cliente entender, confiar e chamar.</h2>
     </div>
 
+    <p class="rail-hint" aria-hidden="true">Deslize para ver todos <svg><use href="#i-arrow-r"/></svg></p>
     <div class="bento">
       <!-- WhatsApp -->
       <article class="bx bx--wa reveal">
@@ -1551,6 +1591,7 @@ html:not(.js-on) .burger{visibility:hidden}
 
     <p class="flow__note reveal">Um site sozinho não garante clientes nem a primeira posição no Google. Ele organiza a sua presença para que quem chega até você encontre o que precisa e tenha um caminho claro para falar com você.</p>
 
+    <p class="rail-hint" aria-hidden="true">Deslize para ver os dois lados <svg><use href="#i-arrow-r"/></svg></p>
     <div class="fit reveal">
       <div class="fit__col fit--yes">
         <h3><svg aria-hidden="true"><use href="#i-check"/></svg>Faz sentido se você</h3>
@@ -1615,6 +1656,7 @@ html:not(.js-on) .burger{visibility:hidden}
       </li>
     </ol>
 
+    <p class="rail-hint" aria-hidden="true">Deslize para ver as três garantias <svg><use href="#i-arrow-r"/></svg></p>
     <div class="safe" id="seguranca">
       <article class="safe__card reveal">
         <span class="safe__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
@@ -1653,6 +1695,7 @@ html:not(.js-on) .burger{visibility:hidden}
       <p class="lead">Todos os pacotes já incluem design responsivo, publicação e hospedagem inicial.</p>
     </div>
 
+    <p class="rail-hint" aria-hidden="true">Deslize para comparar os três pacotes <svg><use href="#i-arrow-r"/></svg></p>
     <div class="plans">
       <!-- PRESENÇA -->
       <article class="plan reveal">
@@ -1738,6 +1781,12 @@ html:not(.js-on) .burger{visibility:hidden}
     <!-- CALCULADORA: compara o preço inicial do pacote com o valor de um serviço do visitante.
          Os valores de exemplo de cada segmento ficam no atributo data-valor de cada opção abaixo
          (são ilustrativos, não são médias de mercado). Os preços vêm do value de cada pacote. -->
+    <!-- no celular a calculadora fica recolhida atrás deste botão (o script abre e fecha);
+         no computador, ou sem JavaScript, o botão some e a calculadora aparece inteira -->
+    <button class="worth-toggle" type="button" aria-expanded="false" aria-controls="calculadora">
+      <span class="worth-toggle__txt"><b>Quanto vale um cliente novo?</b>Compare o preço do site com o que você já cobra.</span>
+      <span class="worth-toggle__ic" aria-hidden="true"></span>
+    </button>
     <div class="worth reveal" id="calculadora">
       <div>
         <h3>Quanto representa o investimento em um site?</h3>
@@ -2010,6 +2059,7 @@ html:not(.js-on) .burger{visibility:hidden}
       <p class="lead">Não existe assinatura obrigatória e não existe contrato de fidelidade. Você decide depois da entrega e pode mudar de ideia quando quiser.</p>
     </div>
 
+    <p class="rail-hint" aria-hidden="true">Deslize para comparar <svg><use href="#i-arrow-r"/></svg></p>
     <div class="care">
       <article class="care__card care__card--navy reveal">
         <span class="care__label">Com o plano de cuidado</span>
@@ -2214,6 +2264,15 @@ const WHATSAPP_NUMERO = '5574981301345';
 
   /* ---- calculadora "quanto representa o investimento em um site" ---- */
   const worth = document.getElementById('calculadora');
+  const worthToggle = document.querySelector('.worth-toggle');
+  if (worth && worthToggle) {
+    worthToggle.addEventListener('click', function () {
+      const open = worthToggle.getAttribute('aria-expanded') !== 'true';
+      worthToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      worth.classList.toggle('is-open', open);
+      worth.classList.add('is-in');
+    });
+  }
   if (worth) {
     const input = document.getElementById('worthValue');
     const unit = document.getElementById('worthUnit');
