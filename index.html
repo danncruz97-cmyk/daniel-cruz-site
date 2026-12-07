@@ -423,7 +423,7 @@ strong,b{color:var(--ink); font-weight:600}
 .hstrip__list span{display:block; margin-top:8px}
 
 .hfacts{
-  display:grid; grid-template-columns:repeat(5, minmax(0,1fr));
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
   margin:clamp(32px, 4vw, 44px) 0 0; padding:0; list-style:none; text-align:left;
   border:1px solid var(--line); border-radius:var(--r-lg);
   background:color-mix(in srgb, var(--gray-bg) 70%, transparent);
@@ -439,7 +439,7 @@ strong,b{color:var(--ink); font-weight:600}
 .cases__hint,
 .rail-hint,
 .worth-toggle,
-.faq-more{display:none}
+.plan__more{display:none}
 .cases{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(20px, 2.4vw, 28px)}
 .case{
   display:flex; flex-direction:column; min-width:0; overflow:hidden;
@@ -514,9 +514,8 @@ strong,b{color:var(--ink); font-weight:600}
 .bx:hover{border-color:color-mix(in srgb, var(--navy-tint) 30%, var(--line))}
 .bx--wa{grid-column:span 7}
 .bx--mob{grid-column:span 5}
-.bx--google,.bx--speed,.bx--me{grid-column:span 4}
+.bx--google{grid-column:span 5}
 .bx--id{grid-column:span 7}
-.bx--org{grid-column:span 5}
 
 .bx__vis{
   position:relative; flex:1; min-height:200px; overflow:hidden;
@@ -597,24 +596,6 @@ strong,b{color:var(--ink); font-weight:600}
 .serp__title{margin-top:4px; font-size:.9rem; font-weight:600; line-height:1.35; color:var(--navy-tint)}
 .serp__lines{display:grid; gap:7px; margin-top:8px}
 
-/* velocidade */
-.speed{width:100%; max-width:380px; display:grid; gap:14px; padding-bottom:28px}
-.speed__row{display:grid; grid-template-columns:9.5em 1fr auto; align-items:center; gap:12px; font-size:.8rem; color:var(--ink)}
-.speed__track{height:6px; border-radius:var(--r-full); background:color-mix(in srgb, var(--ink) 8%, transparent); overflow:hidden}
-.speed__fill{display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg, var(--navy), var(--navy-tint)); transform:scaleX(0); transform-origin:left; transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.bx.is-in .speed__fill{transform:scaleX(1)}
-.speed__row:nth-child(2) .speed__fill{transition-delay:.15s}
-.speed__row:nth-child(3) .speed__fill{transition-delay:.3s}
-.speed__row svg{width:16px; height:16px; color:var(--navy-tint)}
-
-/* atendimento direto */
-.me{width:100%; max-width:380px; display:grid; gap:10px; padding-bottom:28px}
-.me__who{display:flex; align-items:center; gap:12px}
-.me__who img{width:46px; height:46px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid var(--line)}
-.me__who span{font-size:.86rem; font-weight:600; color:var(--ink); line-height:1.3}
-.me__who small{display:block; font-weight:400; font-size:.74rem; color:var(--ink-soft)}
-.me .msg{max-width:92%}
-
 /* identidade */
 .fan{position:relative; width:100%; max-width:520px; height:210px}
 .fan img{
@@ -631,23 +612,6 @@ strong,b{color:var(--ink); font-weight:600}
 .bx:hover .fan img:nth-child(2){transform:rotate(-4deg) translate(-4px, -24px)}
 .bx:hover .fan img:nth-child(3){transform:rotate(4deg) translate(4px, -28px)}
 .bx:hover .fan img:nth-child(4){transform:rotate(12deg) translate(10px, -10px)}
-
-/* serviços organizados */
-.svc{padding:14px 14px 18px}
-.svc__tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
-.svc__tabs span{padding:4px 10px; border-radius:var(--r-full); font-size:.7rem; font-weight:600; color:var(--ink-soft); border:1px solid var(--line)}
-.svc__tabs span:first-child{color:var(--ink); background:var(--gray-bg)}
-.svc ul{display:grid; gap:8px; margin:0; padding:0; list-style:none}
-.svc li{
-  display:flex; align-items:center; gap:12px; padding:10px 12px;
-  border:1px solid var(--line); border-radius:var(--r-sm); background:color-mix(in srgb, var(--gray-bg) 60%, transparent);
-  font-size:.82rem; font-weight:600; color:var(--ink); line-height:1.3;
-}
-.svc li small{display:block; font-weight:400; font-size:.7rem; color:var(--ink-soft)}
-.svc__ic{width:28px; height:28px; border-radius:8px; flex:none; background:color-mix(in srgb, var(--navy) 22%, transparent); display:grid; place-items:center; color:var(--navy-tint)}
-.svc__ic svg{width:14px; height:14px}
-.svc__go{margin-left:auto; color:var(--ink-soft); display:grid}
-.svc__go svg{width:14px; height:14px}
 
 /* ============================================================
    4. FLUXO (Instagram / Google → site → WhatsApp → atendimento)
@@ -683,19 +647,8 @@ strong,b{color:var(--ink); font-weight:600}
 .flow__arrow{display:grid; place-items:center; color:color-mix(in srgb, var(--ink-soft) 70%, transparent)}
 .flow__arrow svg{width:40px; height:14px}
 .flow__arrow path{stroke-dasharray:4 4}
-.flow__note{max-width:70ch; margin:36px auto 0; text-align:center; font-size:.92rem}
-
-.fit{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:clamp(56px, 7vw, 88px)}
-.fit__col{padding:28px; border:1px solid var(--line); border-radius:var(--r-lg)}
-.fit__col h3{display:flex; align-items:center; gap:10px; font-size:1.06rem}
-.fit__col h3 svg{width:20px; height:20px; flex:none}
-.fit--yes h3 svg{color:var(--navy-tint)}
-.fit--no h3 svg{color:var(--ink-soft)}
-.fit ul{display:grid; gap:10px; margin:18px 0 0; padding:0; list-style:none}
-.fit li{display:flex; gap:10px; font-size:.94rem; line-height:1.5}
-.fit li::before{content:""; width:5px; height:5px; flex:none; margin-top:.6em; border-radius:50%; background:color-mix(in srgb, var(--ink-soft) 70%, transparent)}
-.fit--yes li::before{background:var(--navy-tint)}
-.flow__cta{display:flex; justify-content:center; margin-top:40px}
+/* subtítulo dentro da mesma seção (o papel do site, logo abaixo dos diferenciais) */
+.subhead{margin-top:clamp(80px, 10vw, 128px)}
 
 /* ============================================================
    5. COMO FUNCIONA
@@ -720,22 +673,13 @@ strong,b{color:var(--ink); font-weight:600}
 .tstep h3{font-size:1.08rem}
 .tstep p{font-size:.92rem; line-height:1.55}
 
-.safe{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; margin-top:clamp(56px, 7vw, 88px)}
+.safe{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; margin-top:20px}
 .safe__card{padding:26px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--gray-bg)}
 .safe__icon{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:color-mix(in srgb, var(--navy) 16%, transparent); color:var(--navy-tint)}
 .safe__icon svg{width:21px; height:21px}
 .safe__card h3{margin-top:18px; font-size:1.08rem}
 .safe__card p{margin-top:8px; font-size:.93rem}
 
-.stats-strip{
-  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin-top:20px;
-  border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden;
-}
-.stats-strip__item{padding:22px 24px; border-left:1px solid var(--line)}
-.stats-strip__item:first-child{border-left:0}
-.stats-strip__item b{display:block; font-family:var(--ff-display); font-weight:700; font-size:1.7rem; letter-spacing:-.03em; line-height:1.15; color:var(--accent)}
-.stats-strip__item > span{display:block; margin-top:4px; font-size:.86rem}
-.count{display:inline-block; font-variant-numeric:tabular-nums; text-align:right}
 
 /* ============================================================
    6. PACOTES
@@ -787,23 +731,6 @@ strong,b{color:var(--ink); font-weight:600}
 .worth h3{font-size:clamp(1.4rem, 1.1rem + 1vw, 1.9rem); letter-spacing:-.03em}
 .worth__lead{margin-top:12px; font-size:.97rem}
 
-.worth__group{margin:22px 0 0; padding:0; border:0; min-width:0}
-.worth__group legend,
-.worth__field label{display:block; padding:0; font-size:.82rem; font-weight:600; color:var(--ink)}
-.worth__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
-.chip{position:relative; cursor:pointer}
-.chip input{position:absolute; width:1px; height:1px; margin:0; opacity:0}
-.chip > span{
-  display:flex; flex-direction:column; justify-content:center; gap:1px; min-height:44px; padding:9px 14px;
-  border:1px solid var(--line); border-radius:var(--r-md); background:var(--navy-deep);
-  font-size:.9rem; font-weight:600; line-height:1.3; color:var(--ink-soft);
-  transition:border-color .2s ease, background-color .2s ease, color .2s ease;
-}
-.chip small{font-size:.76rem; font-weight:500; color:var(--ink-soft)}
-.chip:hover > span{border-color:color-mix(in srgb, var(--navy-tint) 50%, var(--line))}
-.chip input:checked + span{border-color:var(--navy); background:color-mix(in srgb, var(--navy) 14%, transparent); color:var(--ink)}
-.chip input:focus-visible + span{outline:2px solid var(--navy-tint); outline-offset:3px}
-.worth__chips--pack .chip{flex:1 1 150px}
 
 .worth__field{margin-top:22px}
 .worth__input{
@@ -893,27 +820,18 @@ html:not(.js-on) .faq__icon{display:none}
 .faq__a > div{padding:0 52px 24px 4px; font-size:.97rem}
 .faq__a a{color:var(--navy-tint); font-weight:600}
 
-.care-head{margin-top:clamp(80px, 10vw, 128px)}
-.care{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:20px}
-.care__card{padding:clamp(26px, 3vw, 36px); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--gray-bg)}
-.care__card--navy{
-  border-color:color-mix(in srgb, var(--navy) 60%, var(--line));
+/* plano de cuidado: bloco compacto dentro da pergunta sobre mensalidade */
+.care-mini{
+  margin-top:16px; padding:20px;
+  border:1px solid color-mix(in srgb, var(--navy) 60%, var(--line)); border-radius:var(--r-md);
   background:linear-gradient(180deg, color-mix(in srgb, var(--navy) 14%, var(--gray-bg)), var(--gray-bg) 60%);
 }
 .care__label{font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--navy-tint)}
-.care__card h3{margin-top:12px; font-size:1.35rem}
 .care__price{margin-top:6px; font-family:var(--ff-display); font-weight:800; font-size:1.6rem; letter-spacing:-.03em; color:var(--ink)}
 .care__list{display:grid; gap:12px; margin:22px 0 0; padding:0; list-style:none}
 .care__list li{display:flex; align-items:flex-start; gap:10px; font-size:.93rem; line-height:1.55}
 .care__list svg{width:18px; height:18px; flex:none; margin-top:2px; color:var(--navy-tint)}
 .care__foot{margin-top:22px; padding-top:18px; border-top:1px solid var(--line); font-size:.84rem}
-.care-note{
-  display:flex; gap:18px; align-items:flex-start; margin-top:20px; padding:24px 28px;
-  border:1px solid var(--line); border-radius:var(--r-lg);
-}
-.care-note svg{width:24px; height:24px; flex:none; margin-top:2px; color:var(--navy-tint)}
-.care-note h3{font-size:1.06rem}
-.care-note p{margin-top:6px; font-size:.94rem}
 
 /* depoimentos (guardado: só aparece quando a seção for ativada) */
 .quotes{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px}
@@ -988,15 +906,11 @@ html:not(.js-on) .burger{visibility:hidden}
    ============================================================ */
 @media (max-width:1160px){
   .show__phone{right:-16px}
-  .hfacts{grid-template-columns:repeat(3, minmax(0,1fr))}
-  .hfacts li:nth-child(4){border-left:0}
-  .hfacts li:nth-child(n+4){border-top:1px solid var(--line)}
 }
 
 @media (max-width:1080px){
   .bento{grid-template-columns:repeat(2, minmax(0,1fr))}
-  .bx--wa,.bx--id,.bx--org{grid-column:span 2}
-  .bx--mob,.bx--google,.bx--speed,.bx--me{grid-column:span 1}
+  .bx--wa,.bx--mob,.bx--google,.bx--id{grid-column:span 1}
   .faq-layout{grid-template-columns:1fr}
   .faq-layout .section-head{position:static}
 }
@@ -1011,8 +925,12 @@ html:not(.js-on) .burger{visibility:hidden}
   .worth{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
   .about__media{max-width:460px}
-  .care{grid-template-columns:1fr}
-  .safe{grid-template-columns:1fr}
+  /* garantias em linhas compactas: ícone ao lado do texto */
+  .safe{grid-template-columns:1fr; gap:12px}
+  .safe__card{display:grid; grid-template-columns:42px minmax(0,1fr); column-gap:16px; row-gap:2px; padding:20px}
+  .safe__icon{grid-row:span 2}
+  .safe__card h3{margin-top:0; align-self:end}
+  .safe__card p{margin-top:0}
   .timeline{grid-template-columns:1fr; gap:22px}
   .tstep{grid-template-columns:44px minmax(0,1fr); column-gap:16px; row-gap:2px}
   .tstep__n{grid-row:span 2; margin:0}
@@ -1021,9 +939,6 @@ html:not(.js-on) .burger{visibility:hidden}
 }
 
 @media (max-width:760px){
-  .stats-strip{grid-template-columns:1fr 1fr}
-  .stats-strip__item:nth-child(3){border-left:0}
-  .stats-strip__item:nth-child(n+3){border-top:1px solid var(--line)}
   .tabs{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
   .tab{min-width:0; padding:10px 12px}
   .show__phone{right:-6px; bottom:-30px; width:34%; padding:5px; border-radius:26px}
@@ -1033,28 +948,27 @@ html:not(.js-on) .burger{visibility:hidden}
   .hfacts{grid-template-columns:1fr}
   .hfacts li{border-left:0; padding:14px 18px}
   .hfacts li + li{border-top:1px solid var(--line)}
-  .fit{grid-template-columns:1fr}
   .pick,.show,.visit{display:none}
   .hstrip{display:block; margin-top:28px}
-  /* celular: blocos de cartões viram uma fileira para deslizar, com o próximo cartão aparecendo na borda */
+  /* celular: só os projetos e os diferenciais ficam numa fileira para deslizar.
+     Preço, prazo e condições ficam sempre um embaixo do outro, à vista. */
   .rail-hint{display:flex; align-items:center; gap:10px; margin:-8px 0 14px; font-size:.88rem}
   .rail-hint svg{width:30px; height:12px; flex:none; color:var(--accent)}
-  .cases,.bento,.fit,.safe,.plans,.care{
+  .cases,.bento{
     display:flex; gap:14px; max-width:none; margin-left:-20px; margin-right:-20px; padding:0 20px 8px;
     overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px; scrollbar-width:none;
   }
-  .cases::-webkit-scrollbar,.bento::-webkit-scrollbar,.fit::-webkit-scrollbar,
-  .safe::-webkit-scrollbar,.plans::-webkit-scrollbar,.care::-webkit-scrollbar{display:none}
-  .cases > *,.bento > *,.fit > *,.safe > *,.plans > *,.care > *{flex:none; width:84%; scroll-snap-align:start}
+  .cases::-webkit-scrollbar,.bento::-webkit-scrollbar{display:none}
+  .cases > *,.bento > *{flex:none; width:84%; scroll-snap-align:start}
   /* cartões fora da tela não esperam a animação de entrada */
-  .js-on .bento > .reveal,.js-on .safe > .reveal,.js-on .plans > .reveal,.js-on .care > .reveal{opacity:1; transform:none; transition:none}
+  .js-on .bento > .reveal{opacity:1; transform:none; transition:none}
   .case{border-radius:22px}
   .case:hover .case__frame{transform:none}
-  .fit,.safe,.rail-hint + .fit{margin-top:0}
-  .rail-hint:has(+ .fit),.rail-hint:has(+ .safe){margin-top:36px}
-  .plans{padding-top:14px}
-  .plans > .plan--featured{order:-1}
+  .subhead{margin-top:56px}
+
+  /* pacotes do mais barato ao mais completo; o que está incluso abre no botão (só com JavaScript) */
   .plan{padding:30px 22px 24px}
+  .js-on .plan:not(.is-open) .plan__list{display:none}
 
   /* calculadora recolhida atrás de um botão (só com JavaScript) */
   .js-on .worth-toggle{
@@ -1077,37 +991,20 @@ html:not(.js-on) .burger{visibility:hidden}
   .js-on .worth{display:none; margin-top:12px}
   .js-on .worth.is-open{display:grid}
 
-  /* fatos do topo numa fileira para deslizar */
-  .hfacts{
-    display:flex; gap:10px; margin-left:-20px; margin-right:-20px; padding:0 20px 6px;
-    border:0; border-radius:0; background:none;
-    overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px; scrollbar-width:none;
-  }
-  .hfacts::-webkit-scrollbar{display:none}
-  .hfacts li{
-    flex:none; width:62%; scroll-snap-align:start;
-    border:1px solid var(--line); border-radius:var(--r-md);
-    background:color-mix(in srgb, var(--gray-bg) 70%, transparent);
-  }
 
-  /* perguntas: as 5 principais; o botão mostra o resto */
-  .js-on .faq:not(.is-all) .faq__item:nth-child(n+6){display:none}
-  .js-on .faq-more{
+  .js-on .plan__more{
     display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; margin-top:16px;
     border:1px solid var(--line); border-radius:var(--r-full); background:transparent; cursor:pointer;
     font-family:var(--ff-display); font-weight:700; font-size:.95rem; color:var(--ink);
   }
-  .js-on .faq-more[hidden]{display:none}
 
-  /* sobre: um parágrafo, foto mais baixa */
-  .about__more{display:none}
+  /* sobre: foto mais baixa */
   .about__lead{margin-top:16px}
   .ways{margin-top:22px}
   .ways li{padding:12px 0}
 
   /* plano de cuidado mais compacto */
-  .care-head{margin-top:56px}
-  .care__card{padding:22px 20px}
+  .care-mini{padding:18px 16px}
   .care__list{gap:9px; margin-top:16px}
   .care__list li{font-size:.9rem; line-height:1.5}
   .care__foot{margin-top:16px; padding-top:14px; font-size:.8rem; line-height:1.5}
@@ -1120,7 +1017,6 @@ html:not(.js-on) .burger{visibility:hidden}
 @media (max-width:640px){
   body{font-size:16px}
   .btn{white-space:normal; text-align:center}
-  .flow__cta .btn{width:100%}
   .container{padding:0 20px}
   .brand small{display:none}
   .hero__actions .btn{width:100%}
@@ -1130,20 +1026,19 @@ html:not(.js-on) .burger{visibility:hidden}
   :root{--pad-section:56px}
   .section-head{margin-bottom:32px}
   .about__photo{aspect-ratio:4 / 3}
+  /* moldura âmbar atrás da foto mais perto: não passa da borda da tela */
+  .about__media::before{inset:14px -12px -14px 12px}
   .bento{grid-template-columns:1fr}
-  .bx--wa,.bx--mob,.bx--google,.bx--speed,.bx--me,.bx--id,.bx--org{grid-column:auto}
+  .bx--wa,.bx--mob,.bx--google,.bx--id{grid-column:auto}
   .bx__vis{padding:24px 20px 0; min-height:180px}
   .bx__txt{padding:20px 20px 22px}
   .fan{height:170px}
-  .stats-strip__item{padding:18px}
-  /* no celular as duas caixas ficam uma embaixo da outra: lado a lado, "tratamentos" quebraria no meio */
+  /* no celular as duas caixas ficam uma embaixo da outra: lado a lado, o texto ficaria apertado */
   .worth__result{grid-template-columns:1fr}
   .worth__box{padding:16px}
-  .stats-strip__item b{font-size:1.4rem}
   .work__more{padding:24px 22px}
   .work__more .btn{width:100%}
   .faq__a > div{padding-right:4px}
-  .care-note{flex-direction:column; gap:12px; padding:22px}
   .cta-final__box{padding-left:18px; padding-right:18px}
   .cta-final__box .btn{width:100%; white-space:normal; text-align:center; gap:8px; padding-left:18px; padding-right:18px; font-size:.94rem}
   .hero h1{font-size:2.35rem}
@@ -1153,12 +1048,11 @@ html:not(.js-on) .burger{visibility:hidden}
 
 @media (max-width:360px){
   .container{padding:0 16px}
-  .hstrip__list,.hfacts,
-  .cases,.bento,.fit,.safe,.plans,.care{margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scroll-padding-inline:16px}
+  .hstrip__list,
+  .cases,.bento{margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scroll-padding-inline:16px}
   .hero h1{font-size:2rem; letter-spacing:-.04em}
-  .stats-strip{grid-template-columns:1fr}
-  .stats-strip__item{border-left:0}
-  .stats-strip__item:nth-child(n+2){border-top:1px solid var(--line)}
+  /* em tela muito estreita, "profissional" não cabe em meia coluna: o caminho do cliente fica em uma coluna */
+  .flow{grid-template-columns:1fr}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1314,11 +1208,9 @@ html:not(.js-on) .burger{visibility:hidden}
     <a class="visit" id="showLink" href="https://annaliviapsi.com.br/" target="_blank" rel="noopener noreferrer"><span id="showLinkText">Visitar o site da Anna Lívia</span> <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 
     <ul class="hfacts">
-      <li><b>Sob medida</b><span>identidade própria em cada projeto</span></li>
       <li><b>A partir de 3 dias úteis</b><span>prazo combinado no início</span></li>
-      <li><b>Publicação, domínio e hospedagem inclusos</b><span>primeiro ano de hospedagem no pacote</span></li>
+      <li><b>Domínio e 1º ano de hospedagem inclusos</b><span>com a publicação do site</span></li>
       <li><b>Sem mensalidade obrigatória</b><span>o plano de cuidado é opcional</span></li>
-      <li><b>Atendimento online</b><span>para todo o Brasil</span></li>
     </ul>
   </div>
 </section>
@@ -1335,14 +1227,14 @@ html:not(.js-on) .burger{visibility:hidden}
     <div class="section-head section-head--split reveal">
       <span class="kicker">Projetos</span>
       <h2>Quatro sites no ar. Cada um com a cara do seu dono.</h2>
-      <p class="lead">Cada um foi desenhado a partir do cliente daquele negócio e tem uma parte que só ele tem. É ela que você vê aqui.</p>
+      <p class="lead">Cada um foi desenhado a partir do cliente daquele negócio. Os recursos de cada site variam conforme o pacote e o escopo contratado.</p>
     </div>
 
     <!-- PARA ADICIONAR UM PROJETO: copie um <article class="case"> inteiro, cole no fim da lista
          e troque número, textos, link e a imagem (um print da parte que só aquele site tem,
          1280 px de largura, em .webp, mais a cópia de 640 px). Os cartões ficam dois por linha
          no computador e lado a lado, para deslizar, no celular. Mantenha os textos curtos:
-         uma frase na descrição e uma no "Só nesse site". -->
+         uma frase na descrição e uma na "Solução sob medida". -->
     <p class="rail-hint" aria-hidden="true">Deslize para ver os quatro <svg><use href="#i-arrow-r"/></svg></p>
     <div class="cases reveal">
 
@@ -1361,7 +1253,7 @@ html:not(.js-on) .burger{visibility:hidden}
           <div class="case__top"><span class="case__n" aria-hidden="true">01</span><p class="pseg">Psicologia clínica · Pacote Autoridade</p></div>
           <h3>Anna Lívia</h3>
           <p class="pdesc">Para quem vive de autocobrança e custa a pedir ajuda.</p>
-          <p class="case__only"><b>Só nesse site</b>Uma autoavaliação: a pessoa marca o que sente e a mensagem para o WhatsApp já sai escrita.</p>
+          <p class="case__only"><b>Solução sob medida</b>Uma autoavaliação: a pessoa marca o que sente e a mensagem para o WhatsApp já sai escrita.</p>
           <a class="plink" href="https://annaliviapsi.com.br/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site da psicóloga Anna Lívia (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1384,7 +1276,7 @@ html:not(.js-on) .burger{visibility:hidden}
           <div class="case__top"><span class="case__n" aria-hidden="true">02</span><p class="pseg">Advocacia previdenciária · Pacote Autoridade</p></div>
           <h3>Dr. Luis Eduardo</h3>
           <p class="pdesc">Sem “advoguês”, para quem resolve tudo pelo celular.</p>
-          <p class="case__only"><b>Só nesse site</b>As situações do INSS em cartões: a pessoa toca na que está vivendo e vê o que pode ser feito.</p>
+          <p class="case__only"><b>Solução sob medida</b>As situações do INSS em cartões: a pessoa toca na que está vivendo e vê o que pode ser feito.</p>
           <a class="plink" href="https://www.luiseduardoadv.com.br/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site do Dr. Luis Eduardo Rodrigues de Melo (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1407,7 +1299,7 @@ html:not(.js-on) .burger{visibility:hidden}
           <div class="case__top"><span class="case__n" aria-hidden="true">03</span><p class="pseg">Gráfica e impressão · Pacote Conversão</p></div>
           <h3>Campus Copy</h3>
           <p class="pdesc">Separa o que é para estudante do que é para empresa, logo de cara.</p>
-          <p class="case__only"><b>Só nesse site</b>O pedido em três passos com as cores da impressão: chamar, mandar o arquivo e retirar pronto.</p>
+          <p class="case__only"><b>Solução sob medida</b>O pedido em três passos com as cores da impressão: chamar, mandar o arquivo e retirar pronto.</p>
           <a class="plink" href="https://campus-copy-landing-page.vercel.app/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site da Campus Copy (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1430,7 +1322,7 @@ html:not(.js-on) .burger{visibility:hidden}
           <div class="case__top"><span class="case__n" aria-hidden="true">04</span><p class="pseg">Advocacia criminal e imobiliária · Pacote Autoridade</p></div>
           <h3>Benício Advogados</h3>
           <p class="pdesc">Dois públicos com urgências opostas no mesmo site.</p>
-          <p class="case__only"><b>Só nesse site</b>Um caminho para cada advogado, com a mensagem para o WhatsApp já escrita.</p>
+          <p class="case__only"><b>Solução sob medida</b>Um caminho para cada advogado, com a mensagem para o WhatsApp já escrita.</p>
           <a class="plink" href="https://drallyssonbenicio.vercel.app/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site do Benício Advogados (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1443,7 +1335,7 @@ html:not(.js-on) .burger{visibility:hidden}
     <div class="work__more reveal">
       <div>
         <h3>Seu segmento não está aqui? Sem problema.</h3>
-        <p>Psicologia, advocacia e gráfica são só os primeiros. Se você atende e agenda pelo WhatsApp, seja consultório, clínica, loja ou academia, eu começo entendendo o seu cliente e desenho a página a partir dele. Me conta o que você faz.</p>
+        <p>Psicologia, advocacia e gráfica são só os primeiros. Se você atende pelo WhatsApp, eu começo entendendo o seu cliente e desenho a página a partir dele.</p>
       </div>
       <a class="btn btn--wa js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Vi%20os%20seus%20projetos%20e%20quero%20o%20meu." data-msg="Olá, Daniel! Vi os seus projetos e quero o meu." target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true"><use href="#i-wa"/></svg>
@@ -1454,7 +1346,9 @@ html:not(.js-on) .burger{visibility:hidden}
 </section>
 
 <!-- =========================================================
-     3. BENEFÍCIOS (BENTO)
+     3. DIFERENCIAIS E O PAPEL DO SITE
+     Quatro pilares (os outros benefícios estão dentro deles) e,
+     logo abaixo, o caminho Instagram/Google → site → WhatsApp.
      ========================================================= -->
 <section class="section" id="diferenciais">
   <div class="container">
@@ -1463,9 +1357,9 @@ html:not(.js-on) .burger{visibility:hidden}
       <h2>Cada detalhe pensado para o cliente entender, confiar e chamar.</h2>
     </div>
 
-    <p class="rail-hint" aria-hidden="true">Deslize para ver todos <svg><use href="#i-arrow-r"/></svg></p>
+    <p class="rail-hint" aria-hidden="true">Deslize para ver os quatro <svg><use href="#i-arrow-r"/></svg></p>
     <div class="bento">
-      <!-- WhatsApp -->
+      <!-- WhatsApp (inclui serviços e informações organizados) -->
       <article class="bx bx--wa reveal">
         <div class="bx__vis" aria-hidden="true">
           <span class="demo-tag">Demonstração</span>
@@ -1483,11 +1377,11 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
         <div class="bx__txt">
           <h3>Integração estratégica com o WhatsApp</h3>
-          <p>Botões nos pontos certos da página, e a conversa já começa no assunto certo: o cliente chega sabendo o que quer perguntar.</p>
+          <p>Serviços, valores e horários organizados, e botões nos pontos certos com a mensagem já escrita. O cliente chega sabendo o que quer perguntar.</p>
         </div>
       </article>
 
-      <!-- Mobile -->
+      <!-- Celular (inclui página leve e rápida) -->
       <article class="bx bx--mob reveal" data-d="1">
         <div class="bx__vis" aria-hidden="true">
           <div class="devices">
@@ -1497,7 +1391,7 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
         <div class="bx__txt">
           <h3>Pensado primeiro para o celular</h3>
-          <p>Quem chega pelo Instagram ou pelo WhatsApp está no celular. A página é desenhada para essa tela, e depois adaptada ao computador.</p>
+          <p>Quem chega pelo Instagram está no celular. A página é desenhada para essa tela e feita à mão, leve para abrir rápido mesmo no 4G.</p>
         </div>
       </article>
 
@@ -1520,37 +1414,8 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
       </article>
 
-      <!-- Velocidade -->
-      <article class="bx bx--speed reveal" data-d="1">
-        <div class="bx__vis" aria-hidden="true">
-          <div class="speed">
-            <div class="speed__row"><span>Imagens otimizadas</span><span class="speed__track"><span class="speed__fill"></span></span><svg><use href="#i-check"/></svg></div>
-            <div class="speed__row"><span>Código enxuto</span><span class="speed__track"><span class="speed__fill"></span></span><svg><use href="#i-check"/></svg></div>
-            <div class="speed__row"><span>Sem plugins pesados</span><span class="speed__track"><span class="speed__fill"></span></span><svg><use href="#i-check"/></svg></div>
-          </div>
-        </div>
-        <div class="bx__txt">
-          <h3>Leve e rápido</h3>
-          <p>Página feita à mão, sem construtor pesando, para abrir rápido mesmo no 4G.</p>
-        </div>
-      </article>
-
-      <!-- Atendimento direto -->
-      <article class="bx bx--me reveal" data-d="2">
-        <div class="bx__vis" aria-hidden="true">
-          <div class="me">
-            <div class="me__who"><img src="assets/img/daniel-cruz-foto.webp" width="1149" height="1369" alt="" loading="lazy"><span>Daniel Cruz<small>quem desenvolve o seu site</small></span></div>
-            <div class="msg msg--in">Oi! Aqui é o Daniel. Me conta um pouco sobre o seu negócio?</div>
-          </div>
-        </div>
-        <div class="bx__txt">
-          <h3>Atendimento direto comigo</h3>
-          <p>Sem atendente, sem protocolo, sem recado passado adiante. Quem conversa com você é quem faz.</p>
-        </div>
-      </article>
-
       <!-- Identidade -->
-      <article class="bx bx--id reveal">
+      <article class="bx bx--id reveal" data-d="1">
         <div class="bx__vis" aria-hidden="true">
           <div class="fan">
             <img src="assets/img/projeto-allyson-desktop.webp" width="1280" height="782" alt="" loading="lazy">
@@ -1561,41 +1426,16 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
         <div class="bx__txt">
           <h3>Identidade visual personalizada</h3>
-          <p>Cores, fontes e tom de voz de cada negócio. Os projetos ao lado são de quatro clientes diferentes, e nenhum parece o outro.</p>
-        </div>
-      </article>
-
-      <!-- Organização -->
-      <article class="bx bx--org reveal" data-d="1">
-        <div class="bx__vis" aria-hidden="true">
-          <span class="demo-tag">Exemplo</span>
-          <div class="peek svc">
-            <div class="svc__tabs"><span>Serviços</span><span>Valores</span><span>Horários</span><span>Endereço</span></div>
-            <ul>
-              <li><span class="svc__ic"><svg><use href="#i-cal"/></svg></span><span>Consulta inicial<small>50 min · presencial ou online</small></span><span class="svc__go"><svg><use href="#i-right"/></svg></span></li>
-              <li><span class="svc__ic"><svg><use href="#i-redo"/></svg></span><span>Retorno<small>30 min</small></span><span class="svc__go"><svg><use href="#i-right"/></svg></span></li>
-              <li><span class="svc__ic"><svg><use href="#i-pin"/></svg></span><span>Como chegar<small>endereço e estacionamento</small></span><span class="svc__go"><svg><use href="#i-right"/></svg></span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="bx__txt">
-          <h3>Serviços e informações organizados</h3>
-          <p>Serviços, valores, horários e endereço onde o cliente procura. Menos pergunta repetida no seu WhatsApp.</p>
+          <p>Cores, fontes e tom de voz de cada negócio. Os projetos da imagem são de quatro clientes diferentes, e nenhum parece o outro.</p>
         </div>
       </article>
     </div>
-  </div>
-</section>
 
-<!-- =========================================================
-     4. O PAPEL DO SITE NA PRESENÇA DIGITAL
-     ========================================================= -->
-<section class="section section--alt" id="presenca">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
+    <!-- O papel do site: ele complementa o Instagram (nunca "completa" nem "substitui") -->
+    <div class="section-head section-head--center subhead reveal" id="presenca">
       <span class="kicker">Onde o site entra</span>
       <h2>O site não substitui o seu Instagram. Ele complementa.</h2>
-      <p class="lead">O Instagram mostra o seu dia a dia. O Google traz quem já está procurando. O site é um complemento importante: reúne o que você faz em um endereço que é seu e leva a pessoa até a conversa.</p>
+      <p class="lead">O Instagram mostra o seu dia a dia e o Google traz quem já está procurando. O site é um complemento importante: reúne o que você faz em um endereço que é seu e leva a pessoa até a conversa.</p>
     </div>
 
     <ol class="flow reveal" data-d="1" aria-label="Caminho do cliente até o atendimento">
@@ -1609,7 +1449,7 @@ html:not(.js-on) .burger{visibility:hidden}
         <span class="node__label">Seu site</span>
         <div class="node__ics"><span class="node__ic"><svg aria-hidden="true"><use href="#i-site"/></svg></span></div>
         <h3>Sua página profissional</h3>
-        <p>Explica os serviços, responde as dúvidas de sempre e passa confiança.</p>
+        <p>Explica os serviços, tira as dúvidas de sempre e passa confiança.</p>
       </li>
       <li class="flow__arrow" aria-hidden="true"><svg><use href="#i-arrow-r"/></svg></li>
       <li class="node">
@@ -1621,39 +1461,153 @@ html:not(.js-on) .burger{visibility:hidden}
       <li class="node">
         <div class="node__ics"><span class="node__ic"><svg aria-hidden="true"><use href="#i-handshake"/></svg></span></div>
         <h3>Atendimento</h3>
-        <p>Você atende quem já entendeu como você trabalha e fecha do seu jeito.</p>
+        <p>Você atende quem já entendeu como você trabalha.</p>
       </li>
     </ol>
+  </div>
+</section>
 
-    <p class="flow__note reveal">Um site sozinho não garante clientes nem a primeira posição no Google. Ele organiza a sua presença para que quem chega até você encontre o que precisa e tenha um caminho claro para falar com você.</p>
-
-    <p class="rail-hint" aria-hidden="true">Deslize para ver os dois lados <svg><use href="#i-arrow-r"/></svg></p>
-    <div class="fit reveal">
-      <div class="fit__col fit--yes">
-        <h3><svg aria-hidden="true"><use href="#i-check"/></svg>Faz sentido se você</h3>
-        <ul>
-          <li><span>Fecha venda ou agendamento pelo WhatsApp</span></li>
-          <li><span>Cansou de repetir preço e horário todos os dias</span></li>
-          <li><span>Quer um link sério para mandar quando alguém pedir</span></li>
-          <li><span>Pretende anunciar e precisa de um destino para o anúncio</span></li>
-        </ul>
-      </div>
-      <div class="fit__col fit--no">
-        <h3><svg aria-hidden="true"><use href="#i-x"/></svg>Não faz sentido se você</h3>
-        <ul>
-          <li><span>Precisa de loja virtual com carrinho e pagamento</span></li>
-          <li><span>Quer sistema com login, área de cliente ou agenda integrada</span></li>
-          <li><span>Busca o menor preço do mercado, sem estratégia por trás</span></li>
-          <li><span>Espera que o site traga clientes sozinho, sem nenhuma divulgação</span></li>
-        </ul>
-      </div>
+<!-- =========================================================
+     4. PACOTES E SERVIÇOS
+     ========================================================= -->
+<section class="section section--alt" id="planos">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="kicker">Serviços e pacotes</span>
+      <h2>Projetos sob medida para o momento do seu negócio.</h2>
+      <p class="lead">Todos os pacotes já incluem design responsivo, publicação e hospedagem inicial.</p>
     </div>
 
-    <div class="flow__cta reveal">
-      <a class="btn btn--wa js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20transmitir%20mais%20credibilidade%20na%20internet.%20Como%20voc%C3%AA%20pode%20me%20ajudar%3F" data-msg="Olá, Daniel! Quero transmitir mais credibilidade na internet. Como você pode me ajudar?" target="_blank" rel="noopener noreferrer">
-        <svg aria-hidden="true"><use href="#i-wa"/></svg>
-        Quero transmitir mais credibilidade
-      </a>
+    <!-- No celular os pacotes ficam um embaixo do outro, do mais barato ao mais completo:
+         nome, para quem é, preço, prazo e botão sempre à vista; a lista do que está incluso abre no botão. -->
+    <div class="plans">
+      <!-- PRESENÇA -->
+      <article class="plan reveal">
+        <span class="plan__name" id="plano-presenca-nome">Presença</span>
+        <p class="plan__for">Para existir profissionalmente na internet e ter um link para mandar quando alguém pedir.</p>
+        <p class="plan__price"><small>A partir de</small> <b>R$ 497</b></p>
+
+        <button class="plan__more" type="button" aria-expanded="false" aria-controls="plano-presenca" aria-describedby="plano-presenca-nome">Ver o que está incluso</button>
+        <ul class="plan__list" id="plano-presenca">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página única com as informações essenciais do seu negócio</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Você me envia os textos prontos</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Design responsivo (celular e PC)</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Botão flutuante de WhatsApp</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Publicação e hospedagem inclusas</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>SEO básico</span></li>
+        </ul>
+
+        <dl class="plan__meta">
+          <div><dt>Prazo</dt><dd>3 a 5 dias úteis</dd></div>
+          <div><dt>Ajustes</dt><dd>1 rodada</dd></div>
+        </dl>
+
+        <a class="btn btn--wa-line btn--block js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20o%20Pacote%20Presen%C3%A7a." data-msg="Olá, Daniel! Quero o Pacote Presença." target="_blank" rel="noopener noreferrer">Quero o Pacote Presença</a>
+      </article>
+
+      <!-- CONVERSÃO (destaque) -->
+      <article class="plan plan--featured reveal" data-d="1">
+        <span class="plan__ribbon">Minha recomendação</span>
+        <span class="plan__name" id="plano-conversao-nome">Conversão</span>
+        <p class="plan__for">Para transformar quem visita em quem manda mensagem no WhatsApp. É o menor pacote que já entrega a página com a estrutura de conversão completa.</p>
+        <p class="plan__price"><small>A partir de</small> <b>R$ 997</b></p>
+
+        <button class="plan__more" type="button" aria-expanded="false" aria-controls="plano-conversao" aria-describedby="plano-conversao-nome">Ver o que está incluso</button>
+        <ul class="plan__list" id="plano-conversao">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tudo do pacote Presença</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página mais robusta, com espaço para depoimentos e perguntas frequentes</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mensagem pré-preenchida por serviço</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Otimização de velocidade</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Eu reviso e ajusto os seus textos</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>15 dias de suporte pós-entrega</span></li>
+        </ul>
+
+        <dl class="plan__meta">
+          <div><dt>Prazo</dt><dd>6 a 10 dias úteis</dd></div>
+          <div><dt>Ajustes</dt><dd>2 rodadas</dd></div>
+        </dl>
+
+        <a class="btn btn--wa btn--block js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20o%20Pacote%20Convers%C3%A3o." data-msg="Olá, Daniel! Quero o Pacote Conversão." target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>
+          Quero o Pacote Conversão
+        </a>
+      </article>
+
+      <!-- AUTORIDADE -->
+      <article class="plan reveal" data-d="2">
+        <span class="plan__name" id="plano-autoridade-nome">Autoridade</span>
+        <p class="plan__for">Para quem vai investir em anúncios: estratégia de página, textos profissionais e medição de resultados desde o primeiro dia.</p>
+        <p class="plan__price plan__price--custom"><b>Sob orçamento</b></p>
+        <p class="plan__custom">Investimento personalizado de acordo com as necessidades do seu projeto.</p>
+
+        <button class="plan__more" type="button" aria-expanded="false" aria-controls="plano-autoridade" aria-describedby="plano-autoridade-nome">Ver o que está incluso</button>
+        <ul class="plan__list" id="plano-autoridade">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tudo do pacote Conversão</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página completa, com espaço para detalhar cada serviço e reforçar prova social</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Copywriting completo: eu escrevo todos os textos</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pixel do Meta e Google Analytics configurados</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Cadastro no Google Meu Negócio*</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>30 dias de suporte + 1º mês do plano de cuidado</span></li>
+        </ul>
+
+        <dl class="plan__meta">
+          <div><dt>Prazo</dt><dd>11 a 15 dias úteis</dd></div>
+          <div><dt>Ajustes</dt><dd>3 rodadas</dd></div>
+        </dl>
+
+        <a class="btn btn--wa-line btn--block js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20o%20Pacote%20Autoridade." data-msg="Olá, Daniel! Quero o Pacote Autoridade." target="_blank" rel="noopener noreferrer">Quero o Pacote Autoridade</a>
+      </article>
+    </div>
+
+    <div class="plans__notes reveal">
+      <p>Valores de referência: o investimento final depende das necessidades e da complexidade de cada projeto.</p>
+      <p>Pagamento: 50% para começar e 50% na aprovação do site, à vista no Pix ou transferência. No cartão de crédito incidem juros e a taxa da operadora.</p>
+      <p>* Google Meu Negócio é o cadastro que coloca o seu negócio no mapa do Google, com endereço, horário e avaliações. O prazo de ativação depende da verificação do Google e não afeta a entrega do site.</p>
+    </div>
+
+    <!-- CALCULADORA: um campo (valor de um serviço do visitante) e, ao lado, quantos serviços
+         equivalem ao preço inicial do Presença e do Conversão. Os preços vêm do data-preco de cada caixa.
+         No celular ela fica recolhida atrás do botão abaixo (o script abre e fecha);
+         no computador, ou sem JavaScript, o botão some e a calculadora aparece inteira. -->
+    <button class="worth-toggle" type="button" aria-expanded="false" aria-controls="calculadora">
+      <span class="worth-toggle__txt"><b>Quanto vale um cliente novo?</b>Compare o preço do site com o que você já cobra.</span>
+      <span class="worth-toggle__ic" aria-hidden="true"></span>
+    </button>
+    <div class="worth reveal" id="calculadora">
+      <div>
+        <h3>Quanto representa o investimento em um site?</h3>
+        <p class="worth__lead">Digite quanto você cobra por um serviço e veja quantos deles equivalem ao preço inicial de cada pacote.</p>
+
+        <div class="worth__field">
+          <label for="worthValue">Valor médio de um serviço seu</label>
+          <div class="worth__input">
+            <span aria-hidden="true">R$</span>
+            <input id="worthValue" type="text" inputmode="decimal" autocomplete="off" value="200" aria-describedby="worthHint worthNote">
+          </div>
+          <p class="worth__hint" id="worthHint">Valor de exemplo. Troque pelo valor que você cobra.</p>
+        </div>
+      </div>
+
+      <div class="worth__result">
+        <div class="worth__box" data-preco="497" data-nome="Presença" aria-live="polite" aria-atomic="true">
+          <span class="worth__k">Pacote Presença</span>
+          <b class="worth__v">3 <span class="worth__unit">serviços</span></b>
+          <span class="worth__s">Preço inicial R$&nbsp;497. 3 × R$&nbsp;200 = R$&nbsp;600 em faturamento bruto.</span>
+        </div>
+        <div class="worth__box worth__box--hl" data-preco="997" data-nome="Conversão" aria-live="polite" aria-atomic="true">
+          <span class="worth__k">Pacote Conversão</span>
+          <b class="worth__v">5 <span class="worth__unit">serviços</span></b>
+          <span class="worth__s">Preço inicial R$&nbsp;997. 5 × R$&nbsp;200 = R$&nbsp;1.000 em faturamento bruto.</span>
+        </div>
+        <a class="btn btn--wa js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Fiz%20a%20conta%20na%20calculadora%20do%20seu%20site%20e%20quero%20saber%20qual%20pacote%20faz%20sentido%20para%20mim." data-msg="Olá, Daniel! Fiz a conta na calculadora do seu site e quero saber qual pacote faz sentido para mim." target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>
+          Conversar sobre o meu site
+        </a>
+      </div>
+
+      <div class="worth__foot">
+        <p class="worth__note" id="worthNote">Simulação ilustrativa: compara faturamento bruto com o preço inicial de cada pacote. Não é lucro, não considera os seus custos e não é promessa de retorno nem de novos clientes.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1666,7 +1620,7 @@ html:not(.js-on) .burger{visibility:hidden}
     <div class="section-head section-head--split reveal">
       <span class="kicker">Como funciona</span>
       <h2>Do primeiro “oi” ao site no ar.</h2>
-      <p class="lead">Quatro etapas claras, acompanhadas direto comigo. Você sabe exatamente onde estamos em cada momento, e o seu tempo investido é pouco: cerca de 40 minutos no projeto todo.</p>
+      <p class="lead">Quatro etapas, acompanhadas direto comigo. Você participa no alinhamento, no envio dos materiais e na aprovação.</p>
     </div>
 
     <ol class="timeline reveal">
@@ -1692,191 +1646,22 @@ html:not(.js-on) .burger{visibility:hidden}
       </li>
     </ol>
 
-    <p class="rail-hint" aria-hidden="true">Deslize para ver as três garantias <svg><use href="#i-arrow-r"/></svg></p>
     <div class="safe" id="seguranca">
       <article class="safe__card reveal">
         <span class="safe__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
-        <h3>Você paga metade no início</h3>
-        <p>50% para começar e 50% só quando o site estiver aprovado por você. Você nunca paga o valor cheio por algo que ainda não viu.</p>
+        <h3>Metade no início, metade na aprovação</h3>
+        <p>50% para começar e 50% só quando você aprovar o site.</p>
       </article>
       <article class="safe__card reveal" data-d="1">
         <span class="safe__icon"><svg aria-hidden="true"><use href="#i-approve"/></svg></span>
         <h3>Nada vai pro ar sem o seu “ok”</h3>
-        <p>Você recebe o site pronto para revisar antes da publicação. As rodadas de ajuste do seu pacote já estão inclusas no preço.</p>
+        <p>Você revisa antes da publicação, com as rodadas de ajuste do pacote inclusas.</p>
       </article>
       <article class="safe__card reveal" data-d="2">
         <span class="safe__icon"><svg aria-hidden="true"><use href="#i-redo"/></svg></span>
         <h3>Uma refação inclusa</h3>
-        <p>Se a primeira entrega errar a direção do seu negócio, eu refaço a estrutura da página uma vez, sem cobrar nada a mais.</p>
+        <p>Se a primeira entrega sair diferente do que você pediu, eu refaço a estrutura da página uma vez, sem custo.</p>
       </article>
-    </div>
-
-    <div class="stats-strip reveal">
-      <div class="stats-strip__item"><b><span class="count" data-count="3">3</span> dias úteis</b><span>prazo mínimo de entrega</span></div>
-      <div class="stats-strip__item"><b><span class="count" data-count="50">50</span>%</b><span>só na aprovação do site</span></div>
-      <div class="stats-strip__item"><b><span class="count" data-count="1">1</span> hora</b><span>tempo médio de resposta</span></div>
-      <div class="stats-strip__item"><b><span class="count" data-count="40">40</span> minutos</b><span>do seu tempo, no projeto todo</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
-     6. PACOTES E SERVIÇOS
-     ========================================================= -->
-<section class="section section--alt" id="planos">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
-      <span class="kicker">Serviços e pacotes</span>
-      <h2>Projetos sob medida para o momento do seu negócio.</h2>
-      <p class="lead">Todos os pacotes já incluem design responsivo, publicação e hospedagem inicial.</p>
-    </div>
-
-    <p class="rail-hint" aria-hidden="true">Deslize para comparar os três pacotes <svg><use href="#i-arrow-r"/></svg></p>
-    <div class="plans">
-      <!-- PRESENÇA -->
-      <article class="plan reveal">
-        <span class="plan__name">Presença</span>
-        <p class="plan__for">Para existir profissionalmente na internet e ter um link para mandar quando alguém pedir.</p>
-        <p class="plan__price"><small>A partir de</small> <b>R$ 497</b></p>
-
-        <ul class="plan__list">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página única com as informações essenciais do seu negócio</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Você me envia os textos prontos</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Design responsivo (celular e PC)</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Botão flutuante de WhatsApp</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Publicação e hospedagem inclusas</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>SEO básico</span></li>
-        </ul>
-
-        <dl class="plan__meta">
-          <div><dt>Prazo</dt><dd>3 a 5 dias úteis</dd></div>
-          <div><dt>Ajustes</dt><dd>1 rodada</dd></div>
-        </dl>
-
-        <a class="btn btn--wa-line btn--block js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20o%20Pacote%20Presen%C3%A7a." data-msg="Olá, Daniel! Quero o Pacote Presença." target="_blank" rel="noopener noreferrer">Quero o Pacote Presença</a>
-      </article>
-
-      <!-- CONVERSÃO (destaque) -->
-      <article class="plan plan--featured reveal" data-d="1">
-        <span class="plan__ribbon">Minha recomendação</span>
-        <span class="plan__name">Conversão</span>
-        <p class="plan__for">Para transformar quem visita em quem manda mensagem no WhatsApp. É o menor pacote que já entrega a página com a estrutura de conversão completa.</p>
-        <p class="plan__price"><small>A partir de</small> <b>R$ 997</b></p>
-
-        <ul class="plan__list">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tudo do pacote Presença</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página mais robusta, com espaço para depoimentos e perguntas frequentes</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mensagem pré-preenchida por serviço</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Otimização de velocidade</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Eu reviso e ajusto os seus textos</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>15 dias de suporte pós-entrega</span></li>
-        </ul>
-
-        <dl class="plan__meta">
-          <div><dt>Prazo</dt><dd>6 a 10 dias úteis</dd></div>
-          <div><dt>Ajustes</dt><dd>2 rodadas</dd></div>
-        </dl>
-
-        <a class="btn btn--wa btn--block js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20o%20Pacote%20Convers%C3%A3o." data-msg="Olá, Daniel! Quero o Pacote Conversão." target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#i-wa"/></svg>
-          Quero o Pacote Conversão
-        </a>
-      </article>
-
-      <!-- AUTORIDADE -->
-      <article class="plan reveal" data-d="2">
-        <span class="plan__name">Autoridade</span>
-        <p class="plan__for">Para sustentar investimento em anúncio, medir resultado e justificar preço alto.</p>
-        <p class="plan__price plan__price--custom"><b>Sob orçamento</b></p>
-        <p class="plan__custom">Investimento personalizado de acordo com as necessidades do seu projeto.</p>
-
-        <ul class="plan__list">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tudo do pacote Conversão</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página completa, com espaço para detalhar cada serviço e reforçar prova social</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Copywriting completo: eu escrevo todos os textos</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pixel do Meta e Google Analytics configurados</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Cadastro no Google Meu Negócio*</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>30 dias de suporte + 1º mês do plano de cuidado</span></li>
-        </ul>
-
-        <dl class="plan__meta">
-          <div><dt>Prazo</dt><dd>11 a 15 dias úteis</dd></div>
-          <div><dt>Ajustes</dt><dd>3 rodadas</dd></div>
-        </dl>
-
-        <a class="btn btn--wa-line btn--block js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20o%20Pacote%20Autoridade." data-msg="Olá, Daniel! Quero o Pacote Autoridade." target="_blank" rel="noopener noreferrer">Quero o Pacote Autoridade</a>
-      </article>
-    </div>
-
-    <div class="plans__notes reveal">
-      <p>Os valores apresentados são referências iniciais. O investimento final é definido conforme as necessidades e a complexidade de cada projeto.</p>
-      <p>Pagamento em duas etapas: 50% para começar e 50% na aprovação do site. Valores à vista, no Pix ou transferência. No cartão de crédito incidem juros e a taxa da operadora, informados antes da confirmação do pagamento.</p>
-      <p>* O cadastro no Google Meu Negócio está incluso. O prazo de ativação depende da análise e da verificação do Google e não impacta a data de entrega do site.</p>
-    </div>
-
-    <!-- CALCULADORA: compara o preço inicial do pacote com o valor de um serviço do visitante.
-         Os valores de exemplo de cada segmento ficam no atributo data-valor de cada opção abaixo
-         (são ilustrativos, não são médias de mercado). Os preços vêm do value de cada pacote. -->
-    <!-- no celular a calculadora fica recolhida atrás deste botão (o script abre e fecha);
-         no computador, ou sem JavaScript, o botão some e a calculadora aparece inteira -->
-    <button class="worth-toggle" type="button" aria-expanded="false" aria-controls="calculadora">
-      <span class="worth-toggle__txt"><b>Quanto vale um cliente novo?</b>Compare o preço do site com o que você já cobra.</span>
-      <span class="worth-toggle__ic" aria-hidden="true"></span>
-    </button>
-    <div class="worth reveal" id="calculadora">
-      <div>
-        <h3>Quanto representa o investimento em um site?</h3>
-        <p class="worth__lead">Compare o preço de um site profissional com o valor dos serviços que você já oferece.</p>
-
-        <fieldset class="worth__group">
-          <legend>Seu segmento</legend>
-          <div class="worth__chips">
-          <label class="chip"><input type="radio" name="worthSeg" value="odonto" data-nome="odontologia" data-um="um tratamento" data-s="tratamento" data-p="tratamentos" data-valor="250" checked><span>Odontologia</span></label>
-          <label class="chip"><input type="radio" name="worthSeg" value="psico" data-nome="psicologia" data-um="uma sessão" data-s="sessão" data-p="sessões" data-valor="150"><span>Psicologia</span></label>
-          <label class="chip"><input type="radio" name="worthSeg" value="adv" data-nome="advocacia" data-um="um atendimento" data-s="atendimento" data-p="atendimentos" data-valor="400"><span>Advocacia</span></label>
-          <label class="chip"><input type="radio" name="worthSeg" value="estetica" data-nome="estética" data-um="um procedimento" data-s="procedimento" data-p="procedimentos" data-valor="200"><span>Estética</span></label>
-          <label class="chip"><input type="radio" name="worthSeg" value="outros" data-nome="" data-um="um serviço" data-s="serviço" data-p="serviços" data-valor="150"><span>Outros negócios</span></label>
-          </div>
-        </fieldset>
-
-        <div class="worth__field">
-          <label for="worthValue">Valor médio de <span id="worthUnit">um tratamento</span></label>
-          <div class="worth__input">
-            <span aria-hidden="true">R$</span>
-            <input id="worthValue" type="text" inputmode="decimal" autocomplete="off" value="250" aria-describedby="worthHint worthNote">
-          </div>
-          <p class="worth__hint" id="worthHint">Valor de exemplo, não é média de mercado. Troque pelo valor que você cobra.</p>
-        </div>
-
-        <fieldset class="worth__group">
-          <legend>Pacote</legend>
-          <div class="worth__chips worth__chips--pack">
-            <label class="chip"><input type="radio" name="worthPack" value="497" data-nome="Presença" checked><span>Presença<small>a partir de R$&nbsp;497</small></span></label>
-            <label class="chip"><input type="radio" name="worthPack" value="997" data-nome="Conversão"><span>Conversão<small>a partir de R$&nbsp;997</small></span></label>
-          </div>
-        </fieldset>
-      </div>
-
-      <div class="worth__result">
-        <div class="worth__box">
-          <span class="worth__k">Investimento inicial</span>
-          <b class="worth__v" id="worthInv">R$&nbsp;497</b>
-          <span class="worth__s" id="worthInvNote">Valor inicial do pacote Presença</span>
-        </div>
-        <div class="worth__box worth__box--hl" aria-live="polite" aria-atomic="true">
-          <span class="worth__k">Equivale a</span>
-          <b class="worth__v" id="worthOut">2 <span class="worth__unit">tratamentos</span></b>
-          <span class="worth__s" id="worthOutNote">2 × R$&nbsp;250 = R$&nbsp;500 em faturamento bruto, igual ou acima do investimento inicial</span>
-        </div>
-        <a class="btn btn--wa js-wa" id="worthCta" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Trabalho%20com%20odontologia%20e%20tenho%20interesse%20no%20pacote%20Presen%C3%A7a%20(a%20partir%20de%20R%24%20497).%20Pode%20me%20explicar%20como%20funciona%3F" data-msg="Olá, Daniel! Trabalho com odontologia e tenho interesse no pacote Presença (a partir de R$ 497). Pode me explicar como funciona?" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#i-wa"/></svg>
-          <span id="worthCtaText">Conversar sobre o pacote Presença</span>
-        </a>
-      </div>
-
-      <div class="worth__foot">
-        <p class="worth__note" id="worthNote">Simulação ilustrativa. Os valores de exemplo de cada segmento não são médias de mercado: use o valor que você cobra. A conta compara faturamento bruto com o preço inicial do pacote. Não é lucro, não considera os seus custos e não é promessa de retorno nem de novos clientes. O valor final do projeto é combinado antes de começar, com o domínio incluso.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -1893,10 +1678,8 @@ html:not(.js-on) .burger{visibility:hidden}
         depoimentos (o grid se ajusta sozinho a 1, 2 ou 3 cards).
      4. Na seção id="sobre", troque o título da lista "Como eu
         trabalho" se ela ficar redundante com os depoimentos.
-     5. Fundo: esta seção entra entre "planos" (fundo alternado) e
-        "sobre" (fundo normal). Para manter a alternância, adicione
-        a classe section--alt aqui e remova a de "sobre"... ou deixe
-        as duas com fundo normal, o que também funciona no tema escuro.
+     5. Fundo: esta seção entra entre "processo" (fundo normal) e
+        "sobre" (fundo alternado). Deixe esta com fundo normal.
 
      COMO COLETAR UM DEPOIMENTO QUE PRESTA:
      Peça um áudio no WhatsApp com estas três perguntas:
@@ -1955,9 +1738,9 @@ html:not(.js-on) .burger{visibility:hidden}
      ========================================================= -->
 
 <!-- =========================================================
-     7. SOBRE
+     6. SOBRE
      ========================================================= -->
-<section class="section" id="sobre">
+<section class="section section--alt" id="sobre">
   <div class="container about">
     <div class="about__media reveal">
       <div class="about__photo">
@@ -1968,16 +1751,15 @@ html:not(.js-on) .burger{visibility:hidden}
 
     <div class="about__text reveal" data-d="1">
       <span class="kicker">Quem faz</span>
-      <h2>Você fala direto com quem faz o seu site.</h2>
+      <h2>Experiência em vendas aplicada ao seu site.</h2>
       <div class="about__lead">
-        <p>Olá, sou Daniel Cruz. Tenho certificação em copywriting e venho do atendimento e das vendas. Por isso eu não entrego apenas “sites bonitos”: entrego uma etapa do seu processo comercial funcionando.</p>
-        <p class="about__more">Atuo em atendimento remoto desde 2018, com experiência comprovada em vendas B2C. Esse tempo do outro lado da conversa me mostrou as perguntas que todo cliente faz antes de fechar e o ponto em que a pessoa esfria e desiste. A sua página é pensada para responder isso antes que o cliente precise perguntar.</p>
+        <p>Olá, sou Daniel Cruz. Atuo em atendimento remoto desde 2018, com experiência em vendas B2C, e tenho certificação em copywriting. Do outro lado da conversa, aprendi as perguntas que o cliente faz antes de fechar e o ponto em que ele desiste. Por isso não entrego apenas um “site bonito”: entrego uma etapa do seu processo comercial funcionando.</p>
       </div>
 
       <ul class="ways">
-        <li><strong>Sem intermediários.</strong> Sem agência, sem atendente, sem número de protocolo. Você fala comigo do primeiro “oi” à publicação.</li>
-        <li><strong>Seu projeto não entra em fila.</strong> Poucos projetos ao mesmo tempo, de propósito. É por isso que o prazo de 3 dias é real.</li>
-        <li><strong>Cada entrega importa.</strong> Trabalho sozinho: cada site que eu entrego é o que traz o próximo cliente.</li>
+        <li><strong>Atendimento e vendas.</strong> A página responde às dúvidas de sempre antes que o cliente precise perguntar.</li>
+        <li><strong>Comunicação e copywriting.</strong> Estrutura e textos pensados para levar a pessoa até o WhatsApp.</li>
+        <li><strong>Sem intermediários.</strong> Você fala comigo do primeiro “oi” à publicação.</li>
       </ul>
 
       <a class="btn btn--wa js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Vi%20seu%20site%20e%20queria%20conversar%20sobre%20o%20meu%20projeto." data-msg="Olá, Daniel! Vi seu site e queria conversar sobre o meu projeto." target="_blank" rel="noopener noreferrer">
@@ -1989,9 +1771,10 @@ html:not(.js-on) .burger{visibility:hidden}
 </section>
 
 <!-- =========================================================
-     8. FAQ E PÓS-VENDA
+     7. PERGUNTAS FREQUENTES E PLANO DE CUIDADO
+     O plano de cuidado fica dentro da pergunta sobre mensalidade.
      ========================================================= -->
-<section class="section section--alt" id="faq">
+<section class="section" id="faq">
   <div class="container">
     <div class="faq-layout">
     <div class="section-head reveal">
@@ -2008,23 +1791,16 @@ html:not(.js-on) .burger{visibility:hidden}
       <div class="faq__item">
         <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-preco">Quanto custa?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-preco" role="region">
-          <div>Os projetos do pacote Presença começam em R$&nbsp;497, enquanto o pacote Conversão começa em R$&nbsp;997. Para projetos que exigem uma estrutura mais completa e personalizada, ofereço o pacote Autoridade, com orçamento definido de acordo com as necessidades do seu negócio.
+          <div>O pacote Presença começa em R$&nbsp;497 e o Conversão em R$&nbsp;997. O Autoridade, mais completo e personalizado, tem orçamento sob medida.
           <br><br>
-          Em uma <a href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20saber%20o%20valor%20para%20o%20meu%20caso.%20Meu%20neg%C3%B3cio%20%C3%A9%3A" class="js-wa" data-msg="Olá, Daniel! Quero saber o valor para o meu caso. Meu negócio é:" target="_blank" rel="noopener noreferrer">breve conversa</a>, identificamos qual solução faz mais sentido para você. O valor é combinado antes de iniciar o projeto, sem surpresas.</div>
+          Em uma <a href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20saber%20o%20valor%20para%20o%20meu%20caso.%20Meu%20neg%C3%B3cio%20%C3%A9%3A" class="js-wa" data-msg="Olá, Daniel! Quero saber o valor para o meu caso. Meu negócio é:" target="_blank" rel="noopener noreferrer">breve conversa</a>, vemos qual faz mais sentido para você. O valor é combinado antes de começar, sem surpresas.</div>
         </div>
       </div>
 
       <div class="faq__item">
         <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-prazo">Qual é o prazo?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-prazo" role="region">
-          <div>Depende do pacote: Presença, de 3 a 5 dias úteis; Conversão, de 6 a 10 dias úteis; Autoridade, de 11 a 15 dias úteis. O prazo do seu projeto é combinado no início, antes de começar.</div>
-        </div>
-      </div>
-
-      <div class="faq__item">
-        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-3">Preciso fornecer os textos?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-        <div class="faq__a" id="faq-3" role="region">
-          <div>No pacote Autoridade, eu faço uma entrevista com você e escrevo tudo do zero. No Conversão, você me envia os textos e eu reviso e ajusto. No Presença, você me envia os textos prontos. Nos dois, também é possível contratar a minha escrita de copy como serviço adicional.</div>
+          <div>Depende do pacote: Presença, de 3 a 5 dias úteis; Conversão, de 6 a 10 dias úteis; Autoridade, de 11 a 15 dias úteis. O prazo começa a contar a partir do pagamento dos 50% iniciais.</div>
         </div>
       </div>
 
@@ -2036,108 +1812,63 @@ html:not(.js-on) .burger{visibility:hidden}
       </div>
 
       <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-manut">Preciso pagar mensalidade?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+        <div class="faq__a" id="faq-manut" role="region">
+          <div>Não. Não existe mensalidade obrigatória nem contrato de fidelidade: o site é seu. Se preferir não se preocupar com nada, existe um plano opcional, que você ativa ou cancela quando quiser.
+          <div class="care-mini" id="cuidado">
+            <span class="care__label">Plano de cuidado · opcional</span>
+            <p class="care__price">R$ 49,90 por mês</p>
+            <ul class="care__list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Eu renovo o domínio e cuido da hospedagem.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Até <strong>4 pedidos de alteração por mês</strong>: texto, preço, foto, horário e contato. Os pedidos não usados não acumulam.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Prioridade no atendimento e revisão técnica periódica.</span></li>
+            </ul>
+            <p class="care__foot">Um pedido é uma mensagem com o que mudar, resolvida de uma vez. Seção nova, página nova e redesenho são orçados à parte. Sem o plano, o site, o domínio e os arquivos continuam seus, e você pode pedir alterações avulsas.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="faq__item">
         <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-1">O site e o domínio (www) serão meus?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-1" role="region">
-          <div>Sim. O site e o uso dele são seus, e o domínio é registrado no seu CPF ou CNPJ. O domínio já vem incluso no pacote, sem cobrança separada.</div>
-        </div>
-      </div>
-
-      <div class="faq__item">
-        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-2">Como funcionam domínio e hospedagem?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-        <div class="faq__a" id="faq-2" role="region">
-          <div>A publicação, o domínio e o primeiro ano de hospedagem estão inclusos no pacote. O domínio fica registrado no seu nome.
+          <div>Sim. O site é seu e o domínio é registrado no seu CPF ou CNPJ. A publicação, o domínio e o primeiro ano de hospedagem já estão inclusos no pacote, sem cobrança separada.
           <br><br>
-          Depois do primeiro ano você escolhe: assinar o plano de cuidado por R$ 39/mês, em que eu cuido de tudo e faço as suas alterações, ou seguir por conta própria. <a href="#cuidado">Veja a comparação dos dois caminhos</a>.</div>
+          Depois do primeiro ano, você escolhe: o plano de cuidado, em que eu cuido disso, ou seguir por conta própria. Os arquivos são entregues a você: nada fica preso comigo.</div>
         </div>
       </div>
 
       <div class="faq__item">
-        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-manut">Preciso contratar manutenção?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-        <div class="faq__a" id="faq-manut" role="region">
-          <div>Não. Não existe mensalidade obrigatória nem contrato de fidelidade: o site é seu. Se preferir não se preocupar com nada, existe o plano de cuidado por R$ 39/mês, que você pode ativar ou cancelar quando quiser. <a href="#cuidado">Entenda o plano</a>.</div>
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-3">Preciso fornecer os textos?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+        <div class="faq__a" id="faq-3" role="region">
+          <div>No pacote Autoridade, eu faço uma entrevista com você e escrevo tudo do zero. No Conversão, você me envia os textos e eu reviso e ajusto. No Presença, você me envia os textos prontos. Nos dois, também é possível contratar a minha escrita de copy como serviço adicional.</div>
         </div>
       </div>
 
       <div class="faq__item">
-        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-pos">O que acontece depois da entrega?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-        <div class="faq__a" id="faq-pos" role="region">
-          <div>O site vai pro ar e continua seu. No pacote Conversão você tem 15 dias de suporte pós-entrega; no Autoridade, 30 dias de suporte mais o primeiro mês do plano de cuidado. Depois disso, você decide se quer o plano de cuidado ou se prefere chamar só quando precisar de uma alteração avulsa.
-          <br><br>
-          E, com plano ou sem plano, passado um ano eu reviso a sua página e te conto o que vale melhorar, sem custo e sem compromisso.</div>
-        </div>
-      </div>
-
-      <div class="faq__item">
-        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-4">O que é o Google Meu Negócio e por que isso importa?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-        <div class="faq__a" id="faq-4" role="region">
-          <div>É o cadastro que faz o seu negócio aparecer no <strong>mapa do Google</strong>. Quando alguém da sua cidade pesquisa “advogado previdenciário” ou “dentista perto de mim”, os primeiros resultados não são sites: é o mapa, com nome, endereço, telefone, horário e as avaliações de cada um.
-          <br><br>
-          Sem esse cadastro você simplesmente não está nessa lista, mesmo tendo um site ótimo. Com ele, quem pesquisa te encontra, vê que você abre agora, lê as avaliações e liga ou traça a rota em um toque. É onde muita gente decide antes de abrir qualquer site.
-          <br><br>
-          No pacote Autoridade eu faço esse cadastro para você, incluindo categoria, área de atendimento, horários, fotos e a ligação com o seu site. O prazo de ativação depende da verificação do Google e não afeta a entrega da página.</div>
-        </div>
-      </div>
-
-      <div class="faq__item">
-        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-5">E se eu quiser adicionar mais coisas depois?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-5">E se eu quiser mudar ou adicionar algo depois?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-5" role="region">
-          <div>Trabalhamos com total transparência. É possível adicionar seções extras, adequação à LGPD, integração com agenda e outros itens como serviços adicionais, conforme a sua necessidade cresce. Se você contratou um pacote menor e depois quiser subir, eu cobro só a diferença.</div>
+          <div>No Conversão você tem 15 dias de suporte depois da entrega; no Autoridade, 30 dias mais o primeiro mês do plano de cuidado. Depois disso, você pode usar o plano ou pedir alterações avulsas.
+          <br><br>
+          Seções extras, adequação à LGPD, integração com agenda e outros itens entram como serviços adicionais. Se quiser subir de pacote durante a produção ou em até 30 dias depois da entrega, eu cobro só a diferença; depois disso, vira um orçamento novo. Os pacotes não incluem loja virtual com carrinho e pagamento nem área de cliente com login.
+          <br><br>
+          Com plano ou sem plano, passado um ano eu reviso a sua página sem custo e te digo se está tudo certo. Se quiser atualizações, faço um orçamento sob medida para o que você trouxer.</div>
         </div>
       </div>
-      <button class="faq-more" type="button" aria-expanded="false" aria-controls="faqList">Ver as outras perguntas</button>
-    </div>
 
-    </div>
-
-    <!-- O site é seu, com plano ou sem plano -->
-    <div class="section-head section-head--center care-head reveal" id="cuidado">
-      <span class="kicker">Pós-venda</span>
-      <h2>O site é seu, com plano ou sem plano.</h2>
-      <p class="lead">Não existe assinatura obrigatória e não existe contrato de fidelidade. Você decide depois da entrega e pode mudar de ideia quando quiser.</p>
-    </div>
-
-    <p class="rail-hint" aria-hidden="true">Deslize para comparar <svg><use href="#i-arrow-r"/></svg></p>
-    <div class="care">
-      <article class="care__card care__card--navy reveal">
-        <span class="care__label">Com o plano de cuidado</span>
-        <h3>Você não pensa mais nisso</h3>
-        <p class="care__price">R$ 39 por mês</p>
-        <ul class="care__list">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Eu renovo o domínio e cuido da hospedagem. Você não precisa lembrar de nada.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Até <strong>4 pedidos de alteração por mês</strong>: texto, preço, foto, horário e contato.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Você me chama no WhatsApp e tem <strong>prioridade no atendimento</strong>: quem assina o plano entra na frente da fila.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Revisão técnica periódica, para a página continuar rápida.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pedidos simples costumam sair no mesmo dia ou no dia seguinte.</span></li>
-        </ul>
-        <p class="care__foot">Um pedido é uma mensagem com o que mudar, resolvida de uma vez, não importa quantos itens tenha. Fora do plano: seção nova, página nova, redesenho e projeto novo, que são orçados à parte. Se cancelar o plano, o site, o domínio e os arquivos continuam seus.</p>
-      </article>
-
-      <article class="care__card reveal" data-d="1">
-        <span class="care__label">Sem plano nenhum</span>
-        <h3>O que continua sendo seu</h3>
-        <p class="care__price">Sem custo comigo</p>
-        <ul class="care__list">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>O site continua no ar e continua seu.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>O domínio segue registrado no seu CPF ou CNPJ, no seu nome.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Eu te entrego os arquivos. Nada fica preso comigo.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pode me chamar para alterações avulsas, cobradas por serviço.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pode ativar o plano depois, a qualquer momento.</span></li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="care-note reveal">
-      <svg aria-hidden="true"><use href="#i-cal"/></svg>
-      <div>
-        <h3>Depois de um ano, eu procuro você</h3>
-        <p>Com plano ou sem plano, passado um ano eu reviso a sua página e te conto o que envelheceu, o que dá para melhorar e se vale a pena um projeto novo. Sem custo e sem compromisso: se estiver tudo bem, eu digo que está tudo bem.</p>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-result">O site garante clientes?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+        <div class="faq__a" id="faq-result" role="region">
+          <div>Não. O site organiza a sua presença: quem chega até você encontra o que precisa e tem um caminho claro para falar com você. A posição no Google depende de vários fatores, e o site funciona melhor junto com a divulgação que você já faz, como Instagram, indicações ou anúncios.</div>
+        </div>
       </div>
+    </div>
+
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     9. CTA FINAL
+     8. CTA FINAL
      ========================================================= -->
 <section class="cta-final" aria-labelledby="cta-title">
   <div class="container">
@@ -2299,6 +2030,16 @@ const WHATSAPP_NUMERO = '5574981301345';
     });
   }
 
+  /* ---- pacotes no celular: "Ver o que está incluso" abre e fecha a lista ---- */
+  document.querySelectorAll('.plan__more').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.closest('.plan').classList.toggle('is-open', open);
+      btn.textContent = open ? 'Esconder o que está incluso' : 'Ver o que está incluso';
+    });
+  });
+
   /* ---- calculadora "quanto representa o investimento em um site" ---- */
   const worth = document.getElementById('calculadora');
   const worthToggle = document.querySelector('.worth-toggle');
@@ -2312,16 +2053,10 @@ const WHATSAPP_NUMERO = '5574981301345';
   }
   if (worth) {
     const input = document.getElementById('worthValue');
-    const unit = document.getElementById('worthUnit');
     const hint = document.getElementById('worthHint');
-    const inv = document.getElementById('worthInv');
-    const invNote = document.getElementById('worthInvNote');
-    const out = document.getElementById('worthOut');
-    const outNote = document.getElementById('worthOutNote');
-    const cta = document.getElementById('worthCta');
-    const ctaText = document.getElementById('worthCtaText');
+    const boxes = worth.querySelectorAll('.worth__box[data-preco]');
     const MAX = 1000000;
-    let typed = false; /* o visitante já digitou um valor próprio? */
+    const HINT_EXEMPLO = 'Valor de exemplo. Troque pelo valor que você cobra.';
 
     function brl(v) {
       return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(v);
@@ -2336,55 +2071,45 @@ const WHATSAPP_NUMERO = '5574981301345';
       const v = Number(t);
       return isFinite(v) ? Math.round(v * 100) / 100 : NaN;
     }
-    function checked(name) { return worth.querySelector('input[name="' + name + '"]:checked'); }
 
     function update() {
-      const seg = checked('worthSeg');
-      const pack = checked('worthPack');
-      const price = Number(pack.value);
       const v = parseBRL(input.value);
       const ok = v > 0 && v <= MAX;
+      const empty = input.value.trim() === '';
 
-      unit.textContent = seg.dataset.um;
-      inv.textContent = brl(price);
-      invNote.textContent = 'Valor inicial do pacote ' + pack.dataset.nome;
+      boxes.forEach(function (box) {
+        const price = Number(box.dataset.preco);
+        const out = box.querySelector('.worth__v');
+        const note = box.querySelector('.worth__s');
+        if (ok) {
+          const n = Math.ceil(Math.round(price * 100) / Math.round(v * 100));
+          // número grande e a palavra logo abaixo, menor
+          const unitEl = document.createElement('span');
+          unitEl.className = 'worth__unit';
+          unitEl.textContent = n === 1 ? 'serviço' : 'serviços';
+          out.replaceChildren(n.toLocaleString('pt-BR') + ' ', unitEl);
+          note.textContent = 'Preço inicial ' + brl(price) + '. ' + n.toLocaleString('pt-BR') + ' × ' + brl(v) + ' = ' + brl(n * v) + ' em faturamento bruto.';
+        } else {
+          out.textContent = 'Informe o valor';
+          note.textContent = 'Preço inicial ' + brl(price) + '.';
+        }
+      });
 
       if (ok) {
-        const n = Math.ceil(Math.round(price * 100) / Math.round(v * 100));
-        // número grande e a palavra logo abaixo, menor: "procedimentos" não cabe inteira em letra grande
-        const unitEl = document.createElement('span');
-        unitEl.className = 'worth__unit';
-        unitEl.textContent = n === 1 ? seg.dataset.s : seg.dataset.p;
-        out.replaceChildren(n.toLocaleString('pt-BR') + ' ', unitEl);
-        outNote.textContent = n.toLocaleString('pt-BR') + ' × ' + brl(v) + ' = ' + brl(n * v) + ' em faturamento bruto, igual ou acima do investimento inicial';
         input.removeAttribute('aria-invalid');
+        if (hint.dataset.typed !== '1') hint.textContent = HINT_EXEMPLO;
+        else hint.textContent = 'Valor informado por você.';
+      } else if (empty) {
+        input.removeAttribute('aria-invalid');
+        hint.textContent = 'Digite o valor de um serviço para ver a comparação.';
       } else {
-        out.textContent = 'Informe o valor';
-        outNote.textContent = input.value.trim() === ''
-          ? 'Digite o valor de ' + seg.dataset.um + ' para ver a comparação.'
-          : (v > MAX ? 'Use um valor de até ' + brl(MAX) + '.' : 'Use um valor maior que zero, por exemplo 250 ou 1.500,00.');
-        if (input.value.trim() !== '') input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        input.setAttribute('aria-invalid', 'true');
+        hint.textContent = v > MAX ? 'Use um valor de até ' + brl(MAX) + '.' : 'Use um valor maior que zero, por exemplo 250 ou 1.500,00.';
       }
-
-      /* WhatsApp com o segmento e o pacote escolhidos */
-      const quem = seg.dataset.nome ? 'Trabalho com ' + seg.dataset.nome : 'Tenho um negócio';
-      const msg = 'Olá, Daniel! ' + quem + ' e tenho interesse no pacote ' + pack.dataset.nome + ' (a partir de ' + brl(price) + '). Pode me explicar como funciona?';
-      cta.dataset.msg = msg;
-      cta.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msg);
-      ctaText.textContent = 'Conversar sobre o pacote ' + pack.dataset.nome;
     }
 
-    worth.querySelectorAll('input[name="worthSeg"]').forEach(function (r) {
-      r.addEventListener('change', function () {
-        if (!typed) input.value = r.dataset.valor;
-        hint.textContent = typed ? 'Valor informado por você.' : 'Valor de exemplo, não é média de mercado. Troque pelo valor que você cobra.';
-        update();
-      });
-    });
-    worth.querySelectorAll('input[name="worthPack"]').forEach(function (r) { r.addEventListener('change', update); });
     input.addEventListener('input', function () {
-      typed = input.value.trim() !== '';
-      hint.textContent = typed ? 'Valor informado por você.' : 'Valor de exemplo, não é média de mercado. Troque pelo valor que você cobra.';
+      hint.dataset.typed = input.value.trim() !== '' ? '1' : '';
       update();
     });
     /* ao sair do campo, mostra o número no formato brasileiro (1.500 ou 1.500,50) */
@@ -2396,17 +2121,6 @@ const WHATSAPP_NUMERO = '5574981301345';
   }
 
   /* ---- FAQ sanfona (uma resposta aberta por vez) ---- */
-  const faqMore = document.querySelector('.faq-more');
-  const faqList = document.getElementById('faqList');
-  if (faqMore && faqList) {
-    faqMore.addEventListener('click', function () {
-      faqList.classList.add('is-all');
-      faqMore.setAttribute('aria-expanded', 'true');
-      faqMore.hidden = true;
-      const next = faqList.querySelectorAll('.faq__q')[5];
-      if (next) next.focus();
-    });
-  }
   const faqButtons = document.querySelectorAll('.faq__q');
   faqButtons.forEach(function (btn) { btn.setAttribute('aria-expanded', 'false'); });
 
@@ -2465,44 +2179,7 @@ const WHATSAPP_NUMERO = '5574981301345';
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---- faixa "em números": conta de 0 até o valor final, uma vez, ao entrar na tela ---- */
-  const countEls = document.querySelectorAll('.stats-strip .count[data-count]');
-
-  if (countEls.length && !reduced && 'IntersectionObserver' in window) {
-    const COUNT_MS = 1200;
-
-    function runCount(el) {
-      const target = parseInt(el.dataset.count, 10);
-      const start = performance.now();
-
-      function frame(now) {
-        const t = Math.min((now - start) / COUNT_MS, 1);
-        const eased = 1 - Math.pow(1 - t, 3); /* ease-out */
-        el.textContent = t < 1 ? String(Math.round(target * eased)) : String(target);
-        if (t < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    /* reserva a largura do valor final (1ch = 1 algarismo) antes de zerar: sem empurrar o texto */
-    countEls.forEach(function (el) {
-      el.style.minWidth = el.dataset.count.length + 'ch';
-      el.textContent = '0';
-    });
-
-    const countIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          runCount(entry.target);
-          countIo.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    countEls.forEach(function (el) { countIo.observe(el); });
-  }
-
-  /* ---- tudo carregou sem erro: liga revelação ao rolar e sanfona do FAQ ---- */
+  /* ---- tudo carregou sem erro  /* ---- tudo carregou sem erro: liga revelação ao rolar e sanfona do FAQ ---- */
   document.documentElement.classList.add('js-on');
 })();
 </script>
