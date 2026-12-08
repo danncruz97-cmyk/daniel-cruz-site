@@ -70,6 +70,8 @@ para dois por linha.
 Copie um bloco `<article class="case"> ... </article>` e cole no fim da lista
 `.cases`. Troque número, textos, link e a imagem: um print da parte que só
 aquele site tem (`case-NOME.webp`, 1280 px de largura, e `case-NOME-640.webp`).
+Na etiqueta ao lado do número vão o segmento e o tipo de página (One page,
+Landing page ou Site institucional): use o tipo que o projeto realmente é.
 Na vitrine do topo, acrescente uma aba em `.tabs`, uma linha na lista `PROJ`
 (prints `NOME-computador.webp` e `NOME-celular.webp`) e um item em
 `.hstrip__list` (`NOME-celular-mini.webp`, 400 px de largura).
@@ -79,6 +81,23 @@ Os valores aparecem em: topo (a partir de R$ 497), os três pacotes, a
 calculadora (`data-preco` de cada caixa), as dúvidas ("Quanto custa?" e
 "O site e o domínio serão meus?", que cita a renovação anual de R$ 197) e o
 plano de cuidado (R$ 49,90 por mês). Mudou um, confira os outros.
+
+Os pacotes, desde 8/12/2026, levam o nome que o mercado usa:
+
+| Pacote | O que é | A partir de |
+|---|---|---|
+| One page | site de página única, com os textos do cliente | R$ 497 |
+| Landing page | página única feita para levar ao WhatsApp, com textos revisados | R$ 997 |
+| Landing page, versão completa | textos escritos por mim, medição e cadastro no mapa do Google | R$ 1.497 |
+| Site institucional | várias páginas, com textos escritos por mim | sob medida, sem valor na página |
+
+Esses nomes aparecem nos três cartões de pacote, na calculadora e em quatro
+dúvidas ("Quanto custa?", "Qual é o prazo?", "Preciso fornecer os textos?" e
+"E se eu quiser mudar ou adicionar algo depois?").
+
+Cada projeto da vitrine leva na etiqueta o **tipo de página** (hoje os três
+são Landing page), e não mais o nome de um pacote. Ainda não existe Site
+institucional publicado, e nenhum texto da página diz que existe.
 
 ### 6. WhatsApp
 Uma linha só, no início do `<script>`: `const WHATSAPP_NUMERO = '5574981301345';`
@@ -121,7 +140,7 @@ pessoa clicou:
 | Vi seu site e quero um orçamento. | Cabeçalho ("Pedir orçamento") e menu do celular |
 | Quero meu site profissional… | Topo ("Quero meu site") |
 | Vi os seus projetos e quero o meu… | Projetos ("Quero o meu") |
-| Quero o Pacote Presença / Conversão / Autoridade. | Botão de cada pacote |
+| Quero um site One page. / Quero uma Landing page. / Quero um orçamento de Site institucional. | Botão de cada pacote |
 | Fiz a conta na calculadora… | Calculadora |
 | Vi seu site e queria conversar sobre o meu projeto. | Sobre ("Falar com o Daniel") |
 | Tenho uma dúvida que não encontrei no site: | Dúvidas ("Mandar minha dúvida") |
