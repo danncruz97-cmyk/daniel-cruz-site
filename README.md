@@ -38,8 +38,12 @@ As pastas `redesign/` e `instagram/` são material de apoio (cartões do
 Instagram, modelos, prints) e **não vão para o ar**.
 
 Ordem das seções: topo → projetos → diferenciais e "onde o site entra" →
-pacotes e calculadora → como funciona e garantias → sobre → dúvidas →
-chamada final → rodapé.
+pacotes → como funciona e garantias → sobre → dúvidas → chamada final →
+rodapé.
+
+A calculadora de investimento, que ficava logo depois dos pacotes, saiu da
+página em 8/12/2026. Se um dia voltar, a versão com ela está no histórico do
+projeto.
 
 ---
 
@@ -77,10 +81,10 @@ Na vitrine do topo, acrescente uma aba em `.tabs`, uma linha na lista `PROJ`
 `.hstrip__list` (`NOME-celular-mini.webp`, 400 px de largura).
 
 ### 5. Preços e condições
-Os valores aparecem em: topo (a partir de R$ 497), os três pacotes, a
-calculadora (`data-preco` de cada caixa), as dúvidas ("Quanto custa?" e
-"O site e o domínio serão meus?", que cita a renovação anual de R$ 197) e o
-plano de cuidado (R$ 49,90 por mês). Mudou um, confira os outros.
+Os valores aparecem em: topo (a partir de R$ 497), os três pacotes, as
+dúvidas ("Quanto custa?" e "O site e o domínio serão meus?", que cita a
+renovação anual de R$ 197) e o plano de cuidado (R$ 49,90 por mês). Mudou um,
+confira os outros.
 
 Os pacotes, desde 8/12/2026, levam o nome que o mercado usa:
 
@@ -91,8 +95,8 @@ Os pacotes, desde 8/12/2026, levam o nome que o mercado usa:
 | Landing page, versão completa | textos escritos por mim, medição e cadastro no mapa do Google | R$ 1.497 |
 | Site institucional | várias páginas, com textos escritos por mim | sob medida, sem valor na página |
 
-Esses nomes aparecem nos três cartões de pacote, na calculadora e em quatro
-dúvidas ("Quanto custa?", "Qual é o prazo?", "Preciso fornecer os textos?" e
+Esses nomes aparecem nos três cartões de pacote e em quatro dúvidas
+("Quanto custa?", "Qual é o prazo?", "Preciso fornecer os textos?" e
 "E se eu quiser mudar ou adicionar algo depois?").
 
 Cada projeto da vitrine leva na etiqueta o **tipo de página** (hoje os três
@@ -141,7 +145,6 @@ pessoa clicou:
 | Quero meu site profissional… | Topo ("Quero meu site") |
 | Vi os seus projetos e quero o meu… | Projetos ("Quero o meu") |
 | Quero um site One page. / Quero uma Landing page. / Quero um orçamento de Site institucional. | Botão de cada pacote |
-| Fiz a conta na calculadora… | Calculadora |
 | Vi seu site e queria conversar sobre o meu projeto. | Sobre ("Falar com o Daniel") |
 | Tenho uma dúvida que não encontrei no site: | Dúvidas ("Mandar minha dúvida") |
 | Quero saber o valor para o meu caso… | Dúvidas, dentro de "Quanto custa?" |
@@ -183,7 +186,7 @@ fita. Nunca em botão.
 projeto entra ou sai.
 
 **Celular.** Só projetos e diferenciais deslizam para o lado. Preço, prazo e
-condições ficam empilhados e à vista. A calculadora fica recolhida.
+condições ficam empilhados e à vista.
 
 **Sem armazenamento no navegador.** A página não usa localStorage,
 sessionStorage nem cookies.
