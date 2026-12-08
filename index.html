@@ -4,17 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Criação de Sites e Landing Pages em Petrolina-PE | Daniel Cruz</title>
-<meta name="description" content="Sites e landing pages sob medida para clínicas, consultórios, escritórios e cursos. Petrolina-PE, Juazeiro-BA e todo o Brasil, a partir de 3 dias úteis.">
+<meta name="description" content="Sites e landing pages sob medida para clínicas, consultórios, escritórios e negócios locais. Petrolina-PE, Juazeiro-BA e todo o Brasil. A partir de R$ 497.">
 <meta name="theme-color" content="#05070D">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://danielcruzsites.com.br/">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/logo/dc-icone-192.png">
 <link rel="icon" type="image/svg+xml" href="assets/logo/dc-favicon.svg">
+<link rel="apple-touch-icon" href="assets/logo/dc-icone-180.png">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danielcruzsites.com.br/">
 <meta property="og:title" content="Seu site trabalha por você | Daniel Cruz">
-<meta property="og:description" content="Sites sob medida para quem fecha no WhatsApp. De Petrolina-PE para todo o Brasil, a partir de 3 dias úteis.">
+<meta property="og:description" content="Sites sob medida para quem atende pelo WhatsApp: clínicas, consultórios, escritórios e negócios locais. De Petrolina-PE para todo o Brasil.">
 <meta property="og:image" content="https://danielcruzsites.com.br/assets/img/og-capa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +27,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Seu site trabalha por você | Daniel Cruz">
-<meta name="twitter:description" content="Sites sob medida para quem fecha no WhatsApp. De Petrolina-PE para todo o Brasil, a partir de 3 dias úteis.">
+<meta name="twitter:description" content="Sites sob medida para quem atende pelo WhatsApp: clínicas, consultórios, escritórios e negócios locais. De Petrolina-PE para todo o Brasil.">
 <meta name="twitter:image" content="https://danielcruzsites.com.br/assets/img/og-capa.jpg">
 
 <script type="application/ld+json">
@@ -34,11 +36,14 @@
   "@type": "ProfessionalService",
   "name": "Daniel Cruz",
   "alternateName": "Daniel Cruz Sites",
-  "description": "Sites e landing pages sob medida para clínicas, consultórios, escritórios e cursos. Petrolina-PE, Juazeiro-BA e todo o Brasil, a partir de 3 dias úteis.",
+  "description": "Sites e landing pages sob medida para clínicas, consultórios, escritórios e negócios locais. Petrolina-PE, Juazeiro-BA e todo o Brasil. A partir de R$ 497.",
   "url": "https://danielcruzsites.com.br/",
   "image": "https://danielcruzsites.com.br/assets/img/og-capa.jpg",
   "telephone": "+55-74-98130-1345",
   "priceRange": "A partir de R$ 497",
+  "sameAs": [
+    "https://www.instagram.com/daniel.lucascruz/"
+  ],
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Petrolina",
@@ -109,7 +114,7 @@
   --shadow-lg:0 40px 90px -32px rgba(0,0,0,.9), 0 12px 28px -12px rgba(0,0,0,.5);
   --shadow-wa:0 10px 28px -10px rgba(37,211,102,.55);
 
-  --pad-section:clamp(72px, 8vw, 120px);
+  --pad-section:clamp(64px, 6.5vw, 96px);
   --container:1200px;
 }
 
@@ -178,7 +183,7 @@ strong,b{color:var(--ink); font-weight:600}
 
 .lead{font-size:1.1rem; color:var(--ink-soft); max-width:60ch}
 
-.section-head{max-width:780px; margin-bottom:clamp(44px, 5.5vw, 72px)}
+.section-head{max-width:780px; margin-bottom:clamp(36px, 4.5vw, 56px)}
 .section-head h2{margin-top:18px}
 .section-head .lead{margin-top:20px}
 .section-head--center{margin-left:auto; margin-right:auto; text-align:center}
@@ -440,7 +445,9 @@ strong,b{color:var(--ink); font-weight:600}
 .rail-hint,
 .worth-toggle,
 .plan__more{display:none}
-.cases{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(20px, 2.4vw, 28px)}
+.cases{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(20px, 2.4vw, 28px)}
+/* com exatamente quatro projetos, a grade passa sozinha para dois por linha */
+.cases:has(> .case:nth-child(4)):not(:has(> .case:nth-child(5))){grid-template-columns:repeat(2, minmax(0,1fr))}
 .case{
   display:flex; flex-direction:column; min-width:0; overflow:hidden;
   border:1px solid var(--line); border-radius:28px; background:var(--gray-bg);
@@ -483,6 +490,10 @@ strong,b{color:var(--ink); font-weight:600}
   font-size:.92rem; line-height:1.5;
 }
 .case__only b{display:block; margin-bottom:2px; font-family:var(--ff-display); font-weight:600; color:var(--accent)}
+/* depoimento dentro do cartão do projeto: fica guardado no HTML até a frase real chegar */
+.case__quote{margin:2px 0 0; padding:12px 14px; border-radius:var(--r-md); border:1px solid var(--line); background:var(--navy-deep)}
+.case__quote blockquote{margin:0; font-size:.92rem; line-height:1.5; color:var(--ink)}
+.case__quote figcaption{margin-top:6px; font-size:.8rem}
 
 .plink{
   margin-top:auto; padding-top:6px;
@@ -495,7 +506,7 @@ strong,b{color:var(--ink); font-weight:600}
 
 .work__more{
   display:flex; align-items:center; justify-content:space-between; gap:24px 40px; flex-wrap:wrap;
-  margin-top:clamp(56px, 7vw, 96px); padding:28px 32px; border-radius:var(--r-lg);
+  margin-top:clamp(40px, 5vw, 64px); padding:28px 32px; border-radius:var(--r-lg);
   border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
   background:radial-gradient(80% 140% at 100% 50%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%), var(--navy-deep);
 }
@@ -604,14 +615,12 @@ strong,b{color:var(--ink); font-weight:600}
   border:1px solid color-mix(in srgb, var(--ink) 14%, transparent); box-shadow:var(--shadow-md);
   transition:transform .5s cubic-bezier(.2,.7,.2,1);
 }
-.fan img:nth-child(1){left:0; transform:rotate(-9deg)}
-.fan img:nth-child(2){left:16%; transform:rotate(-3deg) translateY(-14px)}
-.fan img:nth-child(3){left:33%; transform:rotate(3deg) translateY(-18px)}
-.fan img:nth-child(4){left:50%; transform:rotate(9deg) translateY(-6px)}
-.bx:hover .fan img:nth-child(1){transform:rotate(-12deg) translateX(-10px)}
-.bx:hover .fan img:nth-child(2){transform:rotate(-4deg) translate(-4px, -24px)}
-.bx:hover .fan img:nth-child(3){transform:rotate(4deg) translate(4px, -28px)}
-.bx:hover .fan img:nth-child(4){transform:rotate(12deg) translate(10px, -10px)}
+.fan img:nth-child(1){left:0; transform:rotate(-8deg)}
+.fan img:nth-child(2){left:25%; transform:translateY(-18px)}
+.fan img:nth-child(3){left:50%; transform:rotate(8deg)}
+.bx:hover .fan img:nth-child(1){transform:rotate(-11deg) translateX(-10px)}
+.bx:hover .fan img:nth-child(2){transform:translateY(-28px)}
+.bx:hover .fan img:nth-child(3){transform:rotate(11deg) translateX(10px)}
 
 /* ============================================================
    4. FLUXO (Instagram / Google → site → WhatsApp → atendimento)
@@ -648,7 +657,7 @@ strong,b{color:var(--ink); font-weight:600}
 .flow__arrow svg{width:40px; height:14px}
 .flow__arrow path{stroke-dasharray:4 4}
 /* subtítulo dentro da mesma seção (o papel do site, logo abaixo dos diferenciais) */
-.subhead{margin-top:clamp(80px, 10vw, 128px)}
+.subhead{margin-top:clamp(64px, 8vw, 96px)}
 
 /* ============================================================
    5. COMO FUNCIONA
@@ -707,8 +716,6 @@ strong,b{color:var(--ink); font-weight:600}
 .plan__price{margin-top:24px; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-direction:column}
 .plan__price small{font-size:.8rem}
 .plan__price b{font-family:var(--ff-display); font-weight:800; font-size:2.5rem; letter-spacing:-.04em; line-height:1.1}
-.plan__price--custom b{font-size:2rem}
-.plan__custom{margin-top:6px; font-size:.86rem}
 .plan__list{display:grid; gap:12px; margin:24px 0 0; padding:0; list-style:none}
 .plan__list li{display:flex; align-items:flex-start; gap:10px; font-size:.93rem; line-height:1.5; color:var(--ink)}
 .plan__list svg{width:18px; height:18px; flex:none; margin-top:2px; color:var(--navy-tint)}
@@ -724,7 +731,7 @@ strong,b{color:var(--ink); font-weight:600}
 
 .worth{
   display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:28px 48px;
-  margin-top:clamp(56px, 7vw, 88px); padding:clamp(28px, 4vw, 44px);
+  margin-top:clamp(40px, 5vw, 64px); padding:clamp(28px, 4vw, 44px);
   border:1px solid var(--line); border-radius:var(--r-lg);
   background:radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--navy) 12%, transparent), transparent 60%), var(--gray-bg);
 }
@@ -833,23 +840,13 @@ html:not(.js-on) .faq__icon{display:none}
 .care__list svg{width:18px; height:18px; flex:none; margin-top:2px; color:var(--navy-tint)}
 .care__foot{margin-top:22px; padding-top:18px; border-top:1px solid var(--line); font-size:.84rem}
 
-/* depoimentos (guardado: só aparece quando a seção for ativada) */
-.quotes{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px}
-.quote{margin:0; padding:28px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--gray-bg)}
-.quote__mark{font-family:var(--ff-display); font-size:3rem; line-height:.6; color:var(--navy-tint)}
-.quote blockquote{margin:14px 0 0; color:var(--ink)}
-.quote footer{display:flex; align-items:center; gap:12px; margin-top:20px}
-.quote__avatar{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, var(--navy) 30%, var(--gray-bg)); color:var(--ink); font-weight:700; font-size:.8rem}
-.quote cite{display:block; font-style:normal; font-weight:600; color:var(--ink)}
-.quote small{font-size:.82rem}
-
 /* ============================================================
    9. CTA FINAL · RODAPÉ
    ============================================================ */
 .cta-final{padding:var(--pad-section) 0 clamp(48px, 6vw, 80px)}
 .cta-final__box{
   position:relative; isolation:isolate; overflow:hidden; text-align:center;
-  padding:clamp(56px, 8vw, 112px) clamp(22px, 5vw, 72px);
+  padding:clamp(48px, 6.5vw, 88px) clamp(22px, 5vw, 72px);
   border:1px solid var(--line); border-radius:calc(var(--r-lg) + 8px);
   background:
     radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--navy) 30%, transparent), transparent 65%),
@@ -872,7 +869,8 @@ html:not(.js-on) .faq__icon{display:none}
 .footer__inner{display:flex; align-items:center; justify-content:space-between; gap:24px 40px; flex-wrap:wrap}
 .footer__where{margin-top:8px; font-size:.86rem}
 .footer__links{display:flex; flex-wrap:wrap; gap:6px 22px}
-.footer__links a{font-size:.9rem; color:var(--ink-soft); text-decoration:none}
+.footer__links a{display:inline-flex; align-items:center; gap:7px; font-size:.9rem; color:var(--ink-soft); text-decoration:none}
+.footer__links svg{width:16px; height:16px; flex:none}
 .footer__links a:hover{color:var(--ink)}
 .footer__copy{width:100%; padding-top:24px; border-top:1px solid var(--line); font-size:.82rem}
 
@@ -909,10 +907,16 @@ html:not(.js-on) .burger{visibility:hidden}
 }
 
 @media (max-width:1080px){
+  .cases{grid-template-columns:repeat(2, minmax(0,1fr))}
   .bento{grid-template-columns:repeat(2, minmax(0,1fr))}
   .bx--wa,.bx--mob,.bx--google,.bx--id{grid-column:span 1}
   .faq-layout{grid-template-columns:1fr}
   .faq-layout .section-head{position:static}
+}
+
+/* telas médias: dois cartões por linha e o terceiro centralizado (no celular eles ficam numa fileira para deslizar) */
+@media (min-width:761px) and (max-width:1080px){
+  .case:last-child:nth-child(odd){grid-column:1 / -1; justify-self:center; width:calc(50% - clamp(20px, 2.4vw, 28px) / 2)}
 }
 
 @media (max-width:920px){
@@ -968,6 +972,7 @@ html:not(.js-on) .burger{visibility:hidden}
 
   /* pacotes do mais barato ao mais completo; o que está incluso abre no botão (só com JavaScript) */
   .plan{padding:30px 22px 24px}
+  .plan .btn{padding-left:14px; padding-right:14px}
   .js-on .plan:not(.is-open) .plan__list{display:none}
 
   /* calculadora recolhida atrás de um botão (só com JavaScript) */
@@ -1010,8 +1015,11 @@ html:not(.js-on) .burger{visibility:hidden}
   .care__foot{margin-top:16px; padding-top:14px; font-size:.8rem; line-height:1.5}
 
   /* caminho do cliente em duas colunas */
-  .flow{grid-template-columns:1fr 1fr; gap:12px}
+  .flow{grid-template-columns:1fr 1fr; gap:14px 12px}
   .flow__arrow{display:none}
+  .node{padding:20px 16px 18px}
+  .node h3{margin-top:14px; font-size:1.02rem}
+  .node p{font-size:.88rem}
 }
 
 @media (max-width:640px){
@@ -1021,7 +1029,9 @@ html:not(.js-on) .burger{visibility:hidden}
   .brand small{display:none}
   .hero__actions .btn{width:100%}
   .pill__more{display:none}
-  .hfacts li{padding:16px 18px}
+  .hfacts li{padding:12px 18px}
+  .header{padding:10px 0}
+  .header__inner{height:56px; padding:0 6px 0 16px}
   .section--alt::before{inset:0 6px; border-radius:28px}
   :root{--pad-section:56px}
   .section-head{margin-bottom:32px}
@@ -1111,7 +1121,7 @@ html:not(.js-on) .burger{visibility:hidden}
         <a href="#planos">Serviços</a>
         <a href="#processo">Como funciona</a>
         <a href="#sobre">Sobre</a>
-        <a href="#faq">FAQ</a>
+        <a href="#faq">Dúvidas</a>
       </nav>
 
       <a class="btn btn--wa btn--sm header__cta js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." data-msg="Olá, Daniel! Vi seu site e quero um orçamento." target="_blank" rel="noopener noreferrer">
@@ -1128,7 +1138,7 @@ html:not(.js-on) .burger{visibility:hidden}
         <a href="#planos">Serviços e pacotes</a>
         <a href="#processo">Como funciona</a>
         <a href="#sobre">Sobre</a>
-        <a href="#faq">FAQ</a>
+        <a href="#faq">Dúvidas</a>
         <a class="btn btn--wa btn--lg btn--block js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." data-msg="Olá, Daniel! Vi seu site e quero um orçamento." target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true"><use href="#i-wa"/></svg>
           Pedir orçamento no WhatsApp
@@ -1145,9 +1155,9 @@ html:not(.js-on) .burger{visibility:hidden}
      ========================================================= -->
 <section class="hero" id="conteudo" tabindex="-1">
   <div class="container">
-    <span class="pill"><b>4 sites no ar</b><span>Petrolina-PE<span class="pill__more"> e Juazeiro-BA · atendimento online em todo o Brasil</span></span></span>
+    <span class="pill"><b>Sites sob medida</b><span>Petrolina-PE<span class="pill__more"> e Juazeiro-BA · atendimento online em todo o Brasil</span></span></span>
     <h1><span class="soft">Seu Instagram apresenta você.</span> <span>Seu site <em>trabalha por você.</em></span></h1>
-    <p class="hero__sub">Crio sites e landing pages para profissionais e negócios que querem transmitir credibilidade, apresentar seus serviços e facilitar o atendimento pelo WhatsApp.</p>
+    <p class="hero__sub">Crio sites para clínicas, consultórios, escritórios e negócios locais. Quem chega entende o que você faz, confia e já chama no WhatsApp.</p>
     <!-- Referência inicial do pacote Presença, não é preço fixo para qualquer projeto -->
     <p class="hero__price"><span>Projetos a partir de <b>R$&nbsp;497</b></span><small>Sem mensalidade obrigatória.</small></p>
 
@@ -1169,12 +1179,14 @@ html:not(.js-on) .burger{visibility:hidden}
 
     <!-- Celular: faixa de prévias (no computador aparece a vitrine abaixo) -->
     <div class="hstrip">
-      <p class="hstrip__label">4 sites no ar. Deslize para ver todos <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></p>
+      <p class="hstrip__label">Projetos no ar. Deslize para ver todos <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></p>
       <ul class="hstrip__list">
         <li><a href="#case-anna"><img src="assets/img/anna-livia-celular-mini.webp" width="400" height="866" loading="lazy" alt="Site da psicóloga Anna Lívia no celular"><span>Anna Lívia</span></a></li>
         <li><a href="#case-luis"><img src="assets/img/luis-eduardo-celular-mini.webp" width="400" height="866" loading="lazy" alt="Site do advogado Luis Eduardo no celular"><span>Dr. Luis Eduardo</span></a></li>
         <li><a href="#case-campus"><img src="assets/img/campus-copy-celular-mini.webp" width="400" height="866" loading="lazy" alt="Site da gráfica Campus Copy no celular"><span>Campus Copy</span></a></li>
+        <!-- BENICIO (guardado, 1 de 4). Para voltar: apague esta linha inteira e a linha "fim do BENICIO 1" abaixo.
         <li><a href="#case-benicio"><img src="assets/img/benicio-celular-mini.webp" width="400" height="866" loading="lazy" alt="Site do escritório Benício Advogados no celular"><span>Benício Advogados</span></a></li>
+        fim do BENICIO 1 -->
       </ul>
     </div>
 
@@ -1186,7 +1198,9 @@ html:not(.js-on) .burger{visibility:hidden}
         <button class="tab" type="button" aria-pressed="true" data-p="anna"><b>Anna Lívia</b><span>Psicologia clínica</span></button>
         <button class="tab" type="button" aria-pressed="false" data-p="luis"><b>Dr. Luis Eduardo</b><span>Advocacia previdenciária</span></button>
         <button class="tab" type="button" aria-pressed="false" data-p="campus"><b>Campus Copy</b><span>Gráfica e impressão</span></button>
+        <!-- BENICIO (guardado, 2 de 4). Para voltar: apague esta linha inteira e a linha "fim do BENICIO 2" abaixo.
         <button class="tab" type="button" aria-pressed="false" data-p="benicio"><b>Benício Advogados</b><span>Criminal e imobiliária</span></button>
+        fim do BENICIO 2 -->
       </div>
     </div>
 
@@ -1210,32 +1224,31 @@ html:not(.js-on) .burger{visibility:hidden}
     <ul class="hfacts">
       <li><b>A partir de 3 dias úteis</b><span>prazo combinado no início</span></li>
       <li><b>Domínio e 1º ano de hospedagem inclusos</b><span>com a publicação do site</span></li>
-      <li><b>Sem mensalidade obrigatória</b><span>o plano de cuidado é opcional</span></li>
+      <li><b>Metade só na aprovação</b><span>50% para começar, 50% quando você aprovar</span></li>
     </ul>
   </div>
 </section>
 
 <!-- =========================================================
      2. PROJETOS
-     =========================================================
-     PARA ADICIONAR UM PROJETO: copie um <article class="pcard"> inteiro
-     de dentro de .work__grid e cole logo abaixo. Há um modelo comentado
-     no final da grade. Cada card tem a sua própria chave Desktop/Celular.
+     Os textos desta seção não dizem quantos projetos existem,
+     para nada precisar ser reescrito quando um projeto entrar ou sair.
      ========================================================= -->
 <section class="section section--alt" id="projetos">
   <div class="container">
     <div class="section-head section-head--split reveal">
       <span class="kicker">Projetos</span>
-      <h2>Quatro sites no ar. Cada um com a cara do seu dono.</h2>
-      <p class="lead">Cada um foi desenhado a partir do cliente daquele negócio. Os recursos de cada site variam conforme o pacote e o escopo contratado.</p>
+      <h2>Sites no ar, cada um com a cara do seu dono.</h2>
+      <p class="lead">Nenhum é modelo pronto: cada um foi desenhado a partir de quem aquele negócio atende. Os recursos variam conforme o pacote.</p>
     </div>
 
     <!-- PARA ADICIONAR UM PROJETO: copie um <article class="case"> inteiro, cole no fim da lista
          e troque número, textos, link e a imagem (um print da parte que só aquele site tem,
-         1280 px de largura, em .webp, mais a cópia de 640 px). Os cartões ficam dois por linha
-         no computador e lado a lado, para deslizar, no celular. Mantenha os textos curtos:
-         uma frase na descrição e uma na "Solução sob medida". -->
-    <p class="rail-hint" aria-hidden="true">Deslize para ver os quatro <svg><use href="#i-arrow-r"/></svg></p>
+         1280 px de largura, em .webp, mais a cópia de 640 px). Os cartões ficam três por linha
+         no computador (com exatamente quatro projetos, a grade passa sozinha para dois por linha) e lado a lado,
+         para deslizar, no celular. Mantenha os textos curtos: uma frase na descrição e uma na "Solução sob medida".
+         DEPOIMENTOS: cada cartão tem um espaço guardado para a frase do dono do projeto. Só entra frase real e autorizada. -->
+    <p class="rail-hint" aria-hidden="true">Deslize para ver todos <svg><use href="#i-arrow-r"/></svg></p>
     <div class="cases reveal">
 
       <article class="case" id="case-anna">
@@ -1245,7 +1258,7 @@ html:not(.js-on) .burger{visibility:hidden}
               <span class="browser-bar__dots"><i></i><i></i><i></i></span>
               <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>annaliviapsi.com.br</span>
             </div>
-            <img src="assets/img/case-anna.webp" srcset="assets/img/case-anna-640.webp 640w, assets/img/case-anna.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1240px) 46vw, 560px" width="1280" height="1130" loading="lazy"
+            <img src="assets/img/case-anna.webp" srcset="assets/img/case-anna-640.webp 640w, assets/img/case-anna.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1080px) 46vw, 400px" width="1280" height="1130" loading="lazy"
                  alt="Autoavaliação do site da psicóloga Anna Lívia, com as frases para marcar e o campo que monta a mensagem para o WhatsApp">
           </div>
         </div>
@@ -1254,6 +1267,12 @@ html:not(.js-on) .burger{visibility:hidden}
           <h3>Anna Lívia</h3>
           <p class="pdesc">Para quem vive de autocobrança e custa a pedir ajuda.</p>
           <p class="case__only"><b>Solução sob medida</b>Uma autoavaliação: a pessoa marca o que sente e a mensagem para o WhatsApp já sai escrita.</p>
+          <!-- DEPOIMENTO (guardado). Para ativar: apague esta linha inteira e a linha "fim do DEPOIMENTO" abaixo, e troque a frase e a assinatura pelas reais (com autorização de quem falou).
+          <figure class="case__quote">
+            <blockquote>“Frase real aqui.”</blockquote>
+            <figcaption>Anna Lívia, psicóloga</figcaption>
+          </figure>
+          fim do DEPOIMENTO -->
           <a class="plink" href="https://annaliviapsi.com.br/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site da psicóloga Anna Lívia (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1268,7 +1287,7 @@ html:not(.js-on) .burger{visibility:hidden}
               <span class="browser-bar__dots"><i></i><i></i><i></i></span>
               <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>luiseduardoadv.com.br</span>
             </div>
-            <img src="assets/img/case-luis.webp" srcset="assets/img/case-luis-640.webp 640w, assets/img/case-luis.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1240px) 46vw, 560px" width="1280" height="1000" loading="lazy"
+            <img src="assets/img/case-luis.webp" srcset="assets/img/case-luis-640.webp 640w, assets/img/case-luis.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1080px) 46vw, 400px" width="1280" height="1000" loading="lazy"
                  alt="Seção “Você se identifica com alguma destas situações?” do site do Dr. Luis Eduardo, com oito situações do INSS em cartões">
           </div>
         </div>
@@ -1277,6 +1296,12 @@ html:not(.js-on) .burger{visibility:hidden}
           <h3>Dr. Luis Eduardo</h3>
           <p class="pdesc">Sem “advoguês”, para quem resolve tudo pelo celular.</p>
           <p class="case__only"><b>Solução sob medida</b>As situações do INSS em cartões: a pessoa toca na que está vivendo e vê o que pode ser feito.</p>
+          <!-- DEPOIMENTO (guardado). Para ativar: apague esta linha inteira e a linha "fim do DEPOIMENTO" abaixo, e troque a frase e a assinatura pelas reais (com autorização de quem falou).
+          <figure class="case__quote">
+            <blockquote>“Frase real aqui.”</blockquote>
+            <figcaption>Dr. Luis Eduardo, advogado</figcaption>
+          </figure>
+          fim do DEPOIMENTO -->
           <a class="plink" href="https://www.luiseduardoadv.com.br/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site do Dr. Luis Eduardo Rodrigues de Melo (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1284,14 +1309,17 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
       </article>
 
+      <!-- CAMPUS-DOMINIO: a Campus Copy ainda usa um endereço provisório, por isso a barra mostra só o nome.
+           Quando ela tiver domínio próprio, troque em três lugares: o nome na barra e o link deste cartão,
+           e a linha "campus" da lista PROJ, no script do fim da página (campos url e href). -->
       <article class="case" id="case-campus">
         <div class="case__media">
           <div class="case__frame">
             <div class="browser-bar" aria-hidden="true">
               <span class="browser-bar__dots"><i></i><i></i><i></i></span>
-              <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>campus-copy-landing-page.vercel.app</span>
+              <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>Campus Copy</span>
             </div>
-            <img class="case__img--fit" src="assets/img/case-campus.webp" srcset="assets/img/case-campus-640.webp 640w, assets/img/case-campus.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1240px) 46vw, 560px" width="1280" height="640" loading="lazy"
+            <img class="case__img--fit" src="assets/img/case-campus.webp" srcset="assets/img/case-campus-640.webp 640w, assets/img/case-campus.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1080px) 46vw, 400px" width="1280" height="640" loading="lazy"
                  alt="Seção “Resolva tudo em 3 passos simples” do site da Campus Copy, com os passos em ciano, magenta e amarelo">
           </div>
         </div>
@@ -1300,6 +1328,12 @@ html:not(.js-on) .burger{visibility:hidden}
           <h3>Campus Copy</h3>
           <p class="pdesc">Separa o que é para estudante do que é para empresa, logo de cara.</p>
           <p class="case__only"><b>Solução sob medida</b>O pedido em três passos com as cores da impressão: chamar, mandar o arquivo e retirar pronto.</p>
+          <!-- DEPOIMENTO (guardado). Para ativar: apague esta linha inteira e a linha "fim do DEPOIMENTO" abaixo, e troque a frase e a assinatura pelas reais (com autorização de quem falou).
+          <figure class="case__quote">
+            <blockquote>“Frase real aqui.”</blockquote>
+            <figcaption>Nome de quem falou, Campus Copy</figcaption>
+          </figure>
+          fim do DEPOIMENTO -->
           <a class="plink" href="https://campus-copy-landing-page.vercel.app/" target="_blank" rel="noopener noreferrer"
              aria-label="Visitar o site da Campus Copy (abre em uma nova aba)">
             Visitar o site no ar <svg aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1307,14 +1341,15 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
       </article>
 
+      <!-- BENICIO (guardado, 3 de 4). Fora da vitrine até o site ficar pronto. Para voltar: apague esta linha inteira e a linha "fim do BENICIO 3" abaixo.
       <article class="case" id="case-benicio">
         <div class="case__media">
           <div class="case__frame">
             <div class="browser-bar" aria-hidden="true">
               <span class="browser-bar__dots"><i></i><i></i><i></i></span>
-              <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>drallyssonbenicio.vercel.app</span>
+              <span class="browser-bar__url"><svg><use href="#i-lock"/></svg>Benício Advogados</span>
             </div>
-            <img src="assets/img/case-benicio.webp" srcset="assets/img/case-benicio-640.webp 640w, assets/img/case-benicio.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1240px) 46vw, 560px" width="1280" height="740" loading="lazy"
+            <img src="assets/img/case-benicio.webp" srcset="assets/img/case-benicio-640.webp 640w, assets/img/case-benicio.webp 1280w" sizes="(max-width: 760px) 82vw, (max-width: 1080px) 46vw, 560px" width="1280" height="740" loading="lazy"
                  alt="Seção dos dois advogados do site Benício Advogados, cada um com foto, área de atuação e botão próprio">
           </div>
         </div>
@@ -1329,15 +1364,16 @@ html:not(.js-on) .burger{visibility:hidden}
           </a>
         </div>
       </article>
+      fim do BENICIO 3 -->
 
     </div>
 
     <div class="work__more reveal">
       <div>
         <h3>Seu segmento não está aqui? Sem problema.</h3>
-        <p>Psicologia, advocacia e gráfica são só os primeiros. Se você atende pelo WhatsApp, eu começo entendendo o seu cliente e desenho a página a partir dele.</p>
+        <p>Clínica médica, odontológica ou veterinária, escritório, estúdio, loja: se você atende pelo WhatsApp, eu começo entendendo o seu cliente e desenho a página a partir dele.</p>
       </div>
-      <a class="btn btn--wa js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Vi%20os%20seus%20projetos%20e%20quero%20o%20meu." data-msg="Olá, Daniel! Vi os seus projetos e quero o meu." target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--wa js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Vi%20os%20seus%20projetos%20e%20quero%20o%20meu.%20Meu%20neg%C3%B3cio%20%C3%A9%3A" data-msg="Olá, Daniel! Vi os seus projetos e quero o meu. Meu negócio é:" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true"><use href="#i-wa"/></svg>
         Quero o meu
       </a>
@@ -1418,7 +1454,6 @@ html:not(.js-on) .burger{visibility:hidden}
       <article class="bx bx--id reveal" data-d="1">
         <div class="bx__vis" aria-hidden="true">
           <div class="fan">
-            <img src="assets/img/projeto-allyson-desktop.webp" width="1280" height="782" alt="" loading="lazy">
             <img src="assets/img/projeto-campus-copy-desktop.webp" width="1280" height="826" alt="" loading="lazy">
             <img src="assets/img/projeto-luis-desktop.webp" width="1200" height="881" alt="" loading="lazy">
             <img src="assets/img/projeto-anna-livia-desktop.webp" width="1280" height="762" alt="" loading="lazy">
@@ -1426,7 +1461,7 @@ html:not(.js-on) .burger{visibility:hidden}
         </div>
         <div class="bx__txt">
           <h3>Identidade visual personalizada</h3>
-          <p>Cores, fontes e tom de voz de cada negócio. Os projetos da imagem são de quatro clientes diferentes, e nenhum parece o outro.</p>
+          <p>Cores, fontes e tom de voz de cada negócio. Os projetos da imagem são de negócios diferentes, e nenhum parece o outro.</p>
         </div>
       </article>
     </div>
@@ -1435,7 +1470,7 @@ html:not(.js-on) .burger{visibility:hidden}
     <div class="section-head section-head--center subhead reveal" id="presenca">
       <span class="kicker">Onde o site entra</span>
       <h2>O site não substitui o seu Instagram. Ele complementa.</h2>
-      <p class="lead">O Instagram mostra o seu dia a dia e o Google traz quem já está procurando. O site é um complemento importante: reúne o que você faz em um endereço que é seu e leva a pessoa até a conversa.</p>
+      <p class="lead">O Instagram mostra o seu dia a dia e o Google traz quem já está procurando. O site reúne o que você faz em um endereço que é seu e leva a pessoa até a conversa.</p>
     </div>
 
     <ol class="flow reveal" data-d="1" aria-label="Caminho do cliente até o atendimento">
@@ -1475,7 +1510,7 @@ html:not(.js-on) .burger{visibility:hidden}
     <div class="section-head section-head--center reveal">
       <span class="kicker">Serviços e pacotes</span>
       <h2>Projetos sob medida para o momento do seu negócio.</h2>
-      <p class="lead">Todos os pacotes já incluem design responsivo, publicação e hospedagem inicial.</p>
+      <p class="lead">Todos os pacotes incluem domínio, publicação e o primeiro ano de hospedagem. Sem mensalidade obrigatória.</p>
     </div>
 
     <!-- No celular os pacotes ficam um embaixo do outro, do mais barato ao mais completo:
@@ -1490,11 +1525,11 @@ html:not(.js-on) .burger{visibility:hidden}
         <button class="plan__more" type="button" aria-expanded="false" aria-controls="plano-presenca" aria-describedby="plano-presenca-nome">Ver o que está incluso</button>
         <ul class="plan__list" id="plano-presenca">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página única com as informações essenciais do seu negócio</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Você me envia os textos prontos</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Design responsivo (celular e PC)</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Botão flutuante de WhatsApp</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Publicação e hospedagem inclusas</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>SEO básico</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Montagem com os textos que você me enviar</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Feita para o celular e para o computador</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Botão de WhatsApp sempre à vista</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Domínio, publicação e 1º ano de hospedagem</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Título e descrição preparados para o Google</span></li>
         </ul>
 
         <dl class="plan__meta">
@@ -1509,17 +1544,16 @@ html:not(.js-on) .burger{visibility:hidden}
       <article class="plan plan--featured reveal" data-d="1">
         <span class="plan__ribbon">Minha recomendação</span>
         <span class="plan__name" id="plano-conversao-nome">Conversão</span>
-        <p class="plan__for">Para transformar quem visita em quem manda mensagem no WhatsApp. É o menor pacote que já entrega a página com a estrutura de conversão completa.</p>
+        <p class="plan__for">Para transformar quem visita em quem chama no WhatsApp. A página segue a ordem em que o cliente decide: entende, confia e chama.</p>
         <p class="plan__price"><small>A partir de</small> <b>R$ 997</b></p>
 
         <button class="plan__more" type="button" aria-expanded="false" aria-controls="plano-conversao" aria-describedby="plano-conversao-nome">Ver o que está incluso</button>
         <ul class="plan__list" id="plano-conversao">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tudo do pacote Presença</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página mais robusta, com espaço para depoimentos e perguntas frequentes</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mensagem pré-preenchida por serviço</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Otimização de velocidade</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Eu reviso e ajusto os seus textos</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>15 dias de suporte pós-entrega</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página mais completa, com espaço para depoimentos e perguntas frequentes</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Botões de WhatsApp com mensagem pronta para cada serviço</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Revisão e ajuste dos seus textos</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>15 dias de suporte depois da entrega</span></li>
         </ul>
 
         <dl class="plan__meta">
@@ -1536,17 +1570,16 @@ html:not(.js-on) .burger{visibility:hidden}
       <!-- AUTORIDADE -->
       <article class="plan reveal" data-d="2">
         <span class="plan__name" id="plano-autoridade-nome">Autoridade</span>
-        <p class="plan__for">Para quem vai investir em anúncios: estratégia de página, textos profissionais e medição de resultados desde o primeiro dia.</p>
-        <p class="plan__price plan__price--custom"><b>Sob orçamento</b></p>
-        <p class="plan__custom">Investimento personalizado de acordo com as necessidades do seu projeto.</p>
+        <p class="plan__for">Para quem quer o projeto completo ou vai investir em anúncios: eu escrevo os textos e deixo a medição de resultados pronta desde o primeiro dia.</p>
+        <p class="plan__price"><small>A partir de</small> <b>R$ 1.497</b></p>
 
         <button class="plan__more" type="button" aria-expanded="false" aria-controls="plano-autoridade" aria-describedby="plano-autoridade-nome">Ver o que está incluso</button>
         <ul class="plan__list" id="plano-autoridade">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tudo do pacote Conversão</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página completa, com espaço para detalhar cada serviço e reforçar prova social</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Copywriting completo: eu escrevo todos os textos</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pixel do Meta e Google Analytics configurados</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Cadastro no Google Meu Negócio*</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Página completa, com espaço para detalhar cada serviço</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Todos os textos escritos por mim, a partir de uma entrevista</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Medição de visitas e anúncios configurada (Google Analytics e Pixel do Meta)</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Cadastro do seu negócio no mapa do Google*</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>30 dias de suporte + 1º mês do plano de cuidado</span></li>
         </ul>
 
@@ -1560,9 +1593,9 @@ html:not(.js-on) .burger{visibility:hidden}
     </div>
 
     <div class="plans__notes reveal">
-      <p>Valores de referência: o investimento final depende das necessidades e da complexidade de cada projeto.</p>
-      <p>Pagamento: 50% para começar e 50% na aprovação do site, à vista no Pix ou transferência. No cartão de crédito incidem juros e a taxa da operadora.</p>
-      <p>* Google Meu Negócio é o cadastro que coloca o seu negócio no mapa do Google, com endereço, horário e avaliações. O prazo de ativação depende da verificação do Google e não afeta a entrega do site.</p>
+      <p>Valores iniciais: o valor final é combinado por escrito antes de começar, conforme o que o seu projeto precisa.</p>
+      <p>Pagamento em duas partes: 50% para começar e 50% na aprovação, no Pix ou transferência. No cartão de crédito incidem juros e a taxa da operadora. O prazo conta a partir do pagamento inicial e do envio dos seus materiais.</p>
+      <p>* É o Perfil da Empresa no Google (antigo Google Meu Negócio), que mostra endereço, horário e avaliações. A ativação depende da verificação do Google e não afeta a entrega do site.</p>
     </div>
 
     <!-- CALCULADORA: um campo (valor de um serviço do visitante) e, ao lado, quantos serviços
@@ -1627,12 +1660,12 @@ html:not(.js-on) .burger{visibility:hidden}
       <li class="tstep">
         <span class="tstep__n" aria-hidden="true">01</span>
         <h3>Alinhamento</h3>
-        <p>Você escolhe o pacote e me conta sobre o negócio e o seu público.</p>
+        <p>Você me conta sobre o negócio e o seu público, escolhemos o pacote e eu envio o combinado por escrito.</p>
       </li>
       <li class="tstep">
         <span class="tstep__n" aria-hidden="true">02</span>
         <h3>Materiais</h3>
-        <p>Você envia textos, fotos e logotipo. No pacote Autoridade, os textos são comigo.</p>
+        <p>Com o pagamento inicial e os seus materiais (textos, fotos e logotipo), o prazo começa a contar.</p>
       </li>
       <li class="tstep">
         <span class="tstep__n" aria-hidden="true">03</span>
@@ -1642,7 +1675,7 @@ html:not(.js-on) .burger{visibility:hidden}
       <li class="tstep">
         <span class="tstep__n" aria-hidden="true">04</span>
         <h3>Revisão e publicação</h3>
-        <p>Você aprova, fazemos os ajustes inclusos e o site vai pro ar.</p>
+        <p>Você revisa, eu faço os ajustes inclusos e, com a sua aprovação e o pagamento final, o site vai pro ar.</p>
       </li>
     </ol>
 
@@ -1667,77 +1700,6 @@ html:not(.js-on) .burger{visibility:hidden}
 </section>
 
 <!-- =========================================================
-     DEPOIMENTOS — GUARDADO PARA QUANDO VOCÊ TIVER OS REAIS
-
-     PARA ATIVAR:
-     1. Apague a linha de abertura deste comentário e a linha de
-        fechamento no final do bloco.
-     2. Troque as iniciais do .quote__avatar pelas iniciais reais
-        do cliente, e as frases/nomes/profissões pelas verdadeiras.
-     3. Apague os <figure> que sobrarem, se houver menos de três
-        depoimentos (o grid se ajusta sozinho a 1, 2 ou 3 cards).
-     4. Na seção id="sobre", troque o título da lista "Como eu
-        trabalho" se ela ficar redundante com os depoimentos.
-     5. Fundo: esta seção entra entre "processo" (fundo normal) e
-        "sobre" (fundo alternado). Deixe esta com fundo normal.
-
-     COMO COLETAR UM DEPOIMENTO QUE PRESTA:
-     Peça um áudio no WhatsApp com estas três perguntas:
-       1. O que te fez decidir fazer o site?
-       2. Qual foi a sua maior dúvida ou medo antes de contratar?
-       3. O que mudou depois que o site entrou no ar?
-     Peça também autorização explícita do cliente para usar nome,
-     profissão e foto na página antes de publicar.
-     =========================================================
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
-      <span class="kicker">Prova social</span>
-      <h2>O que dizem os profissionais que já deram esse passo:</h2>
-    </div>
-
-    <div class="quotes">
-      <figure class="quote reveal">
-        <span class="quote__mark" aria-hidden="true">&rdquo;</span>
-        <blockquote><p>Frase real do seu cliente aqui.</p></blockquote>
-        <footer>
-          <span class="quote__avatar" aria-hidden="true">XX</span>
-          <span>
-            <cite>Nome do cliente</cite>
-            <small>Profissão</small>
-          </span>
-        </footer>
-      </figure>
-
-      <figure class="quote reveal" data-d="1">
-        <span class="quote__mark" aria-hidden="true">&rdquo;</span>
-        <blockquote><p>Frase real do seu cliente aqui.</p></blockquote>
-        <footer>
-          <span class="quote__avatar" aria-hidden="true">XX</span>
-          <span>
-            <cite>Nome do cliente</cite>
-            <small>Profissão</small>
-          </span>
-        </footer>
-      </figure>
-
-      <figure class="quote reveal" data-d="2">
-        <span class="quote__mark" aria-hidden="true">&rdquo;</span>
-        <blockquote><p>Frase real do seu cliente aqui.</p></blockquote>
-        <footer>
-          <span class="quote__avatar" aria-hidden="true">XX</span>
-          <span>
-            <cite>Nome do cliente</cite>
-            <small>Profissão</small>
-          </span>
-        </footer>
-      </figure>
-    </div>
-  </div>
-</section>
-     ========================================================= -->
-
-<!-- =========================================================
      6. SOBRE
      ========================================================= -->
 <section class="section section--alt" id="sobre">
@@ -1753,12 +1715,12 @@ html:not(.js-on) .burger{visibility:hidden}
       <span class="kicker">Quem faz</span>
       <h2>Experiência em vendas aplicada ao seu site.</h2>
       <div class="about__lead">
-        <p>Olá, sou Daniel Cruz. Atuo em atendimento remoto desde 2018, com experiência em vendas B2C, e tenho certificação em copywriting. Do outro lado da conversa, aprendi as perguntas que o cliente faz antes de fechar e o ponto em que ele desiste. Por isso não entrego apenas um “site bonito”: entrego uma etapa do seu processo comercial funcionando.</p>
+        <p>Olá, sou Daniel Cruz. Trabalho com atendimento remoto desde 2018, tenho experiência em vendas direto ao consumidor e certificação em copywriting, a escrita voltada para vendas. Do outro lado da conversa, aprendi as perguntas que o cliente faz antes de fechar e o ponto em que ele desiste. Por isso não entrego só um “site bonito”: entrego uma etapa do seu processo de vendas funcionando.</p>
       </div>
 
       <ul class="ways">
         <li><strong>Atendimento e vendas.</strong> A página responde às dúvidas de sempre antes que o cliente precise perguntar.</li>
-        <li><strong>Comunicação e copywriting.</strong> Estrutura e textos pensados para levar a pessoa até o WhatsApp.</li>
+        <li><strong>Escrita para vendas.</strong> Estrutura e textos pensados para levar a pessoa até o WhatsApp.</li>
         <li><strong>Sem intermediários.</strong> Você fala comigo do primeiro “oi” à publicação.</li>
       </ul>
 
@@ -1780,7 +1742,7 @@ html:not(.js-on) .burger{visibility:hidden}
     <div class="section-head reveal">
       <span class="kicker">Perguntas frequentes</span>
       <h2>Perguntas que sempre me fazem</h2>
-      <p class="lead">Preço, prazo, pagamento e o que acontece depois da entrega. Se a sua dúvida não estiver aqui, me pergunte direto.</p>
+      <p class="lead">Se a sua dúvida não estiver aqui, me pergunte direto.</p>
       <a class="btn btn--wa-line js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Tenho%20uma%20d%C3%BAvida%20que%20n%C3%A3o%20encontrei%20no%20site%3A" data-msg="Olá, Daniel! Tenho uma dúvida que não encontrei no site:" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true"><use href="#i-wa"/></svg>
         Mandar minha dúvida
@@ -1791,7 +1753,7 @@ html:not(.js-on) .burger{visibility:hidden}
       <div class="faq__item">
         <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-preco">Quanto custa?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-preco" role="region">
-          <div>O pacote Presença começa em R$&nbsp;497 e o Conversão em R$&nbsp;997. O Autoridade, mais completo e personalizado, tem orçamento sob medida.
+          <div>O pacote Presença começa em R$&nbsp;497, o Conversão em R$&nbsp;997 e o Autoridade, o mais completo, em R$&nbsp;1.497.
           <br><br>
           Em uma <a href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20saber%20o%20valor%20para%20o%20meu%20caso.%20Meu%20neg%C3%B3cio%20%C3%A9%3A" class="js-wa" data-msg="Olá, Daniel! Quero saber o valor para o meu caso. Meu negócio é:" target="_blank" rel="noopener noreferrer">breve conversa</a>, vemos qual faz mais sentido para você. O valor é combinado antes de começar, sem surpresas.</div>
         </div>
@@ -1800,21 +1762,23 @@ html:not(.js-on) .burger{visibility:hidden}
       <div class="faq__item">
         <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-prazo">Qual é o prazo?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-prazo" role="region">
-          <div>Depende do pacote: Presença, de 3 a 5 dias úteis; Conversão, de 6 a 10 dias úteis; Autoridade, de 11 a 15 dias úteis. O prazo começa a contar a partir do pagamento dos 50% iniciais.</div>
+          <div>Depende do pacote: Presença, de 3 a 5 dias úteis; Conversão, de 6 a 10 dias úteis; Autoridade, de 11 a 15 dias úteis. O prazo começa a contar quando eu recebo o pagamento inicial e os seus materiais: textos, fotos e logotipo.</div>
         </div>
       </div>
 
       <div class="faq__item">
-        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-pag">Como funciona o pagamento?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-pag">Como funcionam o pagamento e o contrato?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-pag" role="region">
-          <div>Em duas etapas: 50% para começar e 50% quando o site estiver aprovado por você. Os valores são à vista, no Pix ou transferência. No cartão de crédito incidem juros e a taxa da operadora, informados antes da confirmação do pagamento.</div>
+          <div>O pagamento é em duas etapas: 50% para começar e 50% quando o site estiver aprovado por você, antes da publicação. Os valores são à vista, no Pix ou transferência. No cartão de crédito incidem juros e a taxa da operadora, informados antes da confirmação do pagamento.
+          <br><br>
+          Antes de começar, você recebe um termo por escrito com o que será entregue, o prazo e o valor combinados.</div>
         </div>
       </div>
 
       <div class="faq__item">
         <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-manut">Preciso pagar mensalidade?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-manut" role="region">
-          <div>Não. Não existe mensalidade obrigatória nem contrato de fidelidade: o site é seu. Se preferir não se preocupar com nada, existe um plano opcional, que você ativa ou cancela quando quiser.
+          <div>Não. Não existe mensalidade obrigatória nem contrato de fidelidade: o site é seu, e o primeiro ano de domínio e hospedagem já está incluso. Se preferir não se preocupar com nada, existe um plano opcional, que você ativa ou cancela quando quiser.
           <div class="care-mini" id="cuidado">
             <span class="care__label">Plano de cuidado · opcional</span>
             <p class="care__price">R$ 49,90 por mês</p>
@@ -1833,14 +1797,21 @@ html:not(.js-on) .burger{visibility:hidden}
         <div class="faq__a" id="faq-1" role="region">
           <div>Sim. O site é seu e o domínio é registrado no seu CPF ou CNPJ. A publicação, o domínio e o primeiro ano de hospedagem já estão inclusos no pacote, sem cobrança separada.
           <br><br>
-          Depois do primeiro ano, você escolhe: o plano de cuidado, em que eu cuido disso, ou seguir por conta própria. Os arquivos são entregues a você: nada fica preso comigo.</div>
+          A partir do segundo ano, você escolhe: a renovação anual de R$&nbsp;197, que mantém o domínio e a hospedagem; o plano de cuidado, que já inclui a renovação; ou seguir por conta própria, com os arquivos do site em mãos. Nada fica preso comigo.</div>
         </div>
       </div>
 
       <div class="faq__item">
         <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-3">Preciso fornecer os textos?<span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="faq-3" role="region">
-          <div>No pacote Autoridade, eu faço uma entrevista com você e escrevo tudo do zero. No Conversão, você me envia os textos e eu reviso e ajusto. No Presença, você me envia os textos prontos. Nos dois, também é possível contratar a minha escrita de copy como serviço adicional.</div>
+          <div>No pacote Autoridade, eu faço uma entrevista com você e escrevo tudo do zero. No Conversão, você me envia os textos e eu reviso e ajusto. No Presença, você me envia os textos prontos. Nos dois, também é possível contratar a minha escrita como serviço adicional.</div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-regras">Minha profissão tem regras de publicidade. O site respeita?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+        <div class="faq__a" id="faq-regras" role="region">
+          <div>Esse cuidado faz parte do projeto. Saúde, advocacia e outras áreas têm regras de divulgação definidas pelos conselhos profissionais. Eu monto a página em tom informativo, sem promessa de resultado, e você revisa todo o conteúdo antes da publicação: a palavra final sobre as normas da sua profissão é sua.</div>
         </div>
       </div>
 
@@ -1874,9 +1845,9 @@ html:not(.js-on) .burger{visibility:hidden}
   <div class="container">
     <div class="cta-final__box reveal">
       <svg class="cta-final__mark" viewBox="0 0 425 440" aria-hidden="true"><use href="#i-mark"/></svg>
-      <span class="kicker">Último passo</span>
+      <span class="kicker">Sem compromisso</span>
       <h2 id="cta-title">Seu próximo passo começa com uma conversa.</h2>
-      <p class="cta-final__lead">Me conte em poucas linhas o que você faz. Eu respondo pessoalmente e te digo qual caminho faz mais sentido para o seu negócio, sem compromisso.</p>
+      <p class="cta-final__lead">Me conte em poucas linhas o que você faz. Eu respondo pessoalmente e te digo qual caminho faz mais sentido para o seu negócio.</p>
 
       <a class="btn btn--wa btn--lg js-wa" href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Quero%20meu%20or%C3%A7amento.%20Trabalho%20com%3A" data-msg="Olá, Daniel! Quero meu orçamento. Trabalho com:" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true"><use href="#i-wa"/></svg>
@@ -1884,7 +1855,7 @@ html:not(.js-on) .burger{visibility:hidden}
       </a>
 
       <p class="reply-note"><svg aria-hidden="true"><use href="#i-clock"/></svg> Respondo pessoalmente, normalmente em até 1 hora em dias úteis.</p>
-      <p class="cta-final__doubt">Ainda em dúvida? <a href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20decidir%3A" class="js-wa" data-msg="Olá, Daniel! Tenho uma dúvida antes de decidir:" target="_blank" rel="noopener noreferrer">Me manda a sua pergunta</a> que eu respondo sem compromisso.</p>
+      <p class="cta-final__doubt">Ainda em dúvida? <a href="https://wa.me/5574981301345?text=Ol%C3%A1%2C%20Daniel!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20decidir%3A" class="js-wa" data-msg="Olá, Daniel! Tenho uma dúvida antes de decidir:" target="_blank" rel="noopener noreferrer">Me manda a sua pergunta</a> que eu respondo.</p>
     </div>
   </div>
 </section>
@@ -1909,7 +1880,8 @@ html:not(.js-on) .burger{visibility:hidden}
       <a href="#planos">Serviços</a>
       <a href="#processo">Como funciona</a>
       <a href="#sobre">Sobre</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="https://www.instagram.com/daniel.lucascruz/" target="_blank" rel="me noopener noreferrer" aria-label="Instagram de Daniel Cruz (abre em uma nova aba)"><svg aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a>
     </nav>
 
     <p class="footer__copy">© <span id="year">2026</span> Daniel Cruz. Todos os direitos reservados.</p>
@@ -1933,9 +1905,40 @@ const WHATSAPP_NUMERO = '5574981301345';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---- de onde a visita veio: entra escrito na mensagem do WhatsApp ----
+     Nada é guardado no navegador e nenhum dado sai da página: a frase só aparece na mensagem
+     que a própria pessoa decide enviar. Divulgue o site com ?o=... no fim do endereço
+     (a lista de endereços prontos está no README). Sem ?o=, vale o site de onde a pessoa chegou. */
+  const ORIGENS = {
+    bio:     'Cheguei pelo link da bio do Instagram.',
+    ig:      'Cheguei pelo Instagram.',
+    stories: 'Cheguei pelos stories.',
+    dm:      'Cheguei pelo link que você me enviou.',
+    anuncio: 'Cheguei pelo anúncio.',
+    google:  'Cheguei pelo Google.',
+    indica:  'Cheguei por indicação.',
+    qr:      'Cheguei pelo QR code.'
+  };
+  let origem = '';
+  try {
+    const o = (new URLSearchParams(window.location.search).get('o') || '').toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(ORIGENS, o)) origem = ORIGENS[o];
+    else {
+      const veioDe = new URL(document.referrer).hostname;
+      if (/(^|\.)instagram\.com$/i.test(veioDe)) origem = ORIGENS.ig;
+      else if (/(^|\.)google\.[a-z.]+$/i.test(veioDe)) origem = ORIGENS.google;
+    }
+  } catch (e) { /* origem não identificada: a mensagem vai sem a frase */ }
+
+  function comOrigem(msg) {
+    if (!origem) return msg;
+    const oi = 'Olá, Daniel!';
+    return msg.indexOf(oi) === 0 ? oi + ' ' + origem + msg.slice(oi.length) : origem + ' ' + msg;
+  }
+
   /* ---- monta todos os links do WhatsApp com mensagem pré-preenchida ---- */
   document.querySelectorAll('.js-wa').forEach(function (el) {
-    const msg = el.dataset.msg || 'Olá, Daniel!';
+    const msg = comOrigem(el.dataset.msg || 'Olá, Daniel!');
     el.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msg);
     el.target = '_blank';
     el.rel = 'noopener noreferrer';
@@ -1996,8 +1999,10 @@ const WHATSAPP_NUMERO = '5574981301345';
   const PROJ = {
     anna:    { f: 'anna-livia',   url: 'annaliviapsi.com.br',                 href: 'https://annaliviapsi.com.br/',                 nome: 'da psicóloga Anna Lívia',          curto: 'da Anna Lívia' },
     luis:    { f: 'luis-eduardo', url: 'luiseduardoadv.com.br',               href: 'https://www.luiseduardoadv.com.br/',           nome: 'do advogado Luis Eduardo',         curto: 'do Dr. Luis Eduardo' },
-    campus:  { f: 'campus-copy',  url: 'campus-copy-landing-page.vercel.app', href: 'https://campus-copy-landing-page.vercel.app/', nome: 'da gráfica Campus Copy',           curto: 'da Campus Copy' },
-    benicio: { f: 'benicio',      url: 'drallyssonbenicio.vercel.app',        href: 'https://drallyssonbenicio.vercel.app/',        nome: 'do escritório Benício Advogados',  curto: 'do Benício Advogados' }
+    /* CAMPUS-DOMINIO: quando a Campus Copy tiver domínio próprio, troque "url" (texto da barra) e "href" (link) */
+    campus:  { f: 'campus-copy',  url: 'Campus Copy',                         href: 'https://campus-copy-landing-page.vercel.app/', nome: 'da gráfica Campus Copy',           curto: 'da Campus Copy' },
+    /* BENICIO (guardado, 4 de 4). Para voltar: apague as duas barras do começo da linha abaixo. */
+    // benicio: { f: 'benicio',      url: 'Benício Advogados',                   href: 'https://drallyssonbenicio.vercel.app/',        nome: 'do escritório Benício Advogados',  curto: 'do Benício Advogados' }
   };
   const show = document.getElementById('show');
   if (show) {
@@ -2179,7 +2184,7 @@ const WHATSAPP_NUMERO = '5574981301345';
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---- tudo carregou sem erro  /* ---- tudo carregou sem erro: liga revelação ao rolar e sanfona do FAQ ---- */
+  /* ---- tudo carregou sem erro: liga revelação ao rolar e sanfona do FAQ ---- */
   document.documentElement.classList.add('js-on');
 })();
 </script>

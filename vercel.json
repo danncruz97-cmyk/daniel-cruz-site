@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    { "source": "/quem-sou", "destination": "/?o=ig#sobre", "permanent": false },
+    { "source": "/como-funciona", "destination": "/?o=ig#processo", "permanent": false },
+    { "source": "/projetos", "destination": "/?o=ig#projetos", "permanent": false },
+    { "source": "/bio", "destination": "/?o=bio", "permanent": false },
+    { "source": "/oi", "destination": "/?o=dm", "permanent": false },
+    { "source": "/stories", "destination": "/?o=stories", "permanent": false },
+    { "source": "/anuncio", "destination": "/?o=anuncio", "permanent": false },
+    { "source": "/google", "destination": "/?o=google", "permanent": false },
+    { "source": "/indica", "destination": "/?o=indica", "permanent": false },
+    { "source": "/qr", "destination": "/?o=qr", "permanent": false }
+  ]
+}
