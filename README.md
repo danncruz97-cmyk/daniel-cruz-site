@@ -104,7 +104,7 @@ são Landing page), e não mais o nome de um pacote. Ainda não existe Site
 institucional publicado, e nenhum texto da página diz que existe.
 
 ### 6. WhatsApp
-Uma linha só, no início do `<script>`: `const WHATSAPP_NUMERO = '5574981301345';`
+Uma linha só, no início do `<script>`: `const WHATSAPP_NUMERO = '5587991985449';`
 Os botões puxam desse lugar, cada um com uma mensagem diferente (`data-msg`).
 
 ---
